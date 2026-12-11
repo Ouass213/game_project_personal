@@ -8,5 +8,4 @@ func select(select_group:String) -> void:
 	parent.selected = true
 
 func _area_entered(area:Area2D)->void:
-	if area.name=="deletebox":
-		parent.queue_free()
+	if area.name=="deletebox":if parent is not Player_spawn:parent.queue_free()

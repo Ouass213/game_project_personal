@@ -1,24 +1,21 @@
 [gd_scene format=3 uid="uid://d0xd04bypbrul"]
 
 [ext_resource type="Script" uid="uid://bkk6qlqi687eh" path="res://script/level_editor.gd" id="1_mcpey"]
-[ext_resource type="PackedScene" uid="uid://blu4ui4m1tm24" path="res://scene/color_settings.tscn" id="2_gpaty"]
-[ext_resource type="Script" uid="uid://bc5k1jpklqi7r" path="res://resource_script/level_save.gd" id="4_ijnv6"]
+[ext_resource type="PackedScene" uid="uid://c08rvarfmwltr" path="res://scene/color_editor.tscn" id="2_x7b2m"]
 [ext_resource type="Script" uid="uid://c2opxe85adwcl" path="res://script/level.gd" id="5_8r5fv"]
+[ext_resource type="Texture2D" uid="uid://btte347hkyrlv" path="res://texture/scale vertex.png" id="5_uc8cx"]
 [ext_resource type="Shader" uid="uid://0qcbysgvm4ah" path="res://inv_col.gdshader" id="6_p03is"]
+[ext_resource type="Script" uid="uid://bnfn46jh5h0wv" path="res://script/scale_vertex.gd" id="6_x7b2m"]
 [ext_resource type="Script" uid="uid://eg3k1c1ixrxt" path="res://script/move.gd" id="8_gpaty"]
 [ext_resource type="Texture2D" uid="uid://dnh35b8bg6mr1" path="res://texture/UI.png" id="9_7oeic"]
-[ext_resource type="LabelSettings" uid="uid://byekev4amikju" path="res://resource/basic_text.tres" id="9_k2de1"]
 [ext_resource type="Texture2D" uid="uid://fubdp5eq1mcc" path="res://texture/button.png" id="10_00iiy"]
 [ext_resource type="Script" uid="uid://c8tm8qpch7cac" path="res://script/rotate.gd" id="11_8u30k"]
 [ext_resource type="Script" uid="uid://dchm3gwm5rusm" path="res://resource_script/color_group.gd" id="11_gpaty"]
 [ext_resource type="Shader" uid="uid://c7ac6uybwnjqi" path="res://resource/block.gdshader" id="11_k2de1"]
 [ext_resource type="Script" uid="uid://cltu7c8bmbwdq" path="res://script/choosecreate.gd" id="13_gpaty"]
 [ext_resource type="Texture2D" uid="uid://bvg0kftgrp6ae" path="res://texture/object.png" id="14_ijnv6"]
-
-[sub_resource type="Resource" id="Resource_x7b2m"]
-script = ExtResource("4_ijnv6")
-data = null
-metadata/_custom_type_script = "uid://bc5k1jpklqi7r"
+[ext_resource type="FontFile" uid="uid://bv388mosndvth" path="res://Jua-Regular.ttf" id="14_uc8cx"]
+[ext_resource type="Script" uid="uid://dox1ohkgntev8" path="res://scene/layer_spinbox.gd" id="15_uc8cx"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_bm4ww"]
 shader = ExtResource("6_p03is")
@@ -28,8 +25,17 @@ shader = ExtResource("6_p03is")
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ynwkq"]
 size = Vector2(1, 1)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_v4gox"]
-size = Vector2(148, 64)
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_2qxmy"]
+content_margin_right = 96.0
+content_margin_bottom = 96.0
+texture = ExtResource("10_00iiy")
+region_rect = Rect2(576, 192, 96, 96)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_vj588"]
+content_margin_right = 96.0
+content_margin_bottom = 96.0
+texture = ExtResource("10_00iiy")
+region_rect = Rect2(576, 288, 96, 96)
 
 [sub_resource type="ImageTexture" id="ImageTexture_n0mkc"]
 
@@ -105,14 +111,17 @@ HScrollBar/styles/scroll_focus = SubResource("StyleBoxFlat_d7rpa")
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_eopj8"]
 
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_w8udk"]
+texture = ExtResource("10_00iiy")
+region_rect = Rect2(0, 0, 96, 96)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_m5v5t"]
+texture = ExtResource("10_00iiy")
+region_rect = Rect2(0, 0, 96, 96)
+modulate_color = Color(0.5, 0.5, 0.5, 1)
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_dih5y"]
 size = Vector2(64, 32)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_k2de1"]
-size = Vector2(96, 96)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_8u30k"]
-size = Vector2(96, 96)
 
 [sub_resource type="Resource" id="Resource_ijnv6"]
 script = ExtResource("11_gpaty")
@@ -139,18 +148,106 @@ shader_parameter/only_green = 0.0
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_gpaty"]
 load_path = "res://.godot/imported/object.png-0cc2b32f33ab9f0234268702e761a12e.ctex"
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_gpaty"]
-size = Vector2(96, 96)
+[sub_resource type="LabelSettings" id="LabelSettings_x7b2m"]
+font = ExtResource("14_uc8cx")
+font_size = 32
+outline_size = 12
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ijnv6"]
+content_margin_right = 96.0
+content_margin_bottom = 96.0
+texture = ExtResource("10_00iiy")
+region_rect = Rect2(288, 288, 96, 96)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_tn3h4"]
+content_margin_right = 96.0
+content_margin_bottom = 96.0
+texture = ExtResource("10_00iiy")
+region_rect = Rect2(288, 288, 96, 96)
+modulate_color = Color(0.5, 0.5, 0.5, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tn3h4"]
+bg_color = Color(0.14, 0.14, 0.14, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_f6g81"]
+bg_color = Color(0.14, 0.14, 0.14, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="Theme" id="Theme_uc8cx"]
+default_font = ExtResource("14_uc8cx")
+LineEdit/constants/outline_size = 12
+LineEdit/font_sizes/font_size = 32
+LineEdit/fonts/font = ExtResource("14_uc8cx")
+LineEdit/styles/focus = SubResource("StyleBoxFlat_tn3h4")
+LineEdit/styles/normal = SubResource("StyleBoxFlat_f6g81")
+
+[sub_resource type="ImageTexture" id="ImageTexture_ijnv6"]
+
+[sub_resource type="ImageTexture" id="ImageTexture_uc8cx"]
+
+[sub_resource type="ImageTexture" id="ImageTexture_x7b2m"]
+
+[sub_resource type="ImageTexture" id="ImageTexture_tn3h4"]
+
+[sub_resource type="ImageTexture" id="ImageTexture_f6g81"]
+
+[sub_resource type="ImageTexture" id="ImageTexture_61k8u"]
+
+[sub_resource type="ImageTexture" id="ImageTexture_xxrfx"]
+
+[sub_resource type="ImageTexture" id="ImageTexture_if8hj"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_f6g81"]
+content_margin_right = 96.0
+content_margin_bottom = 96.0
+texture = ExtResource("10_00iiy")
+region_rect = Rect2(480, 288, 96, 96)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_61k8u"]
+content_margin_right = 96.0
+content_margin_bottom = 96.0
+texture = ExtResource("10_00iiy")
+region_rect = Rect2(480, 288, 96, 96)
+modulate_color = Color(0.5, 0.5, 0.5, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_xxrfx"]
+content_margin_right = 96.0
+content_margin_bottom = 96.0
+texture = ExtResource("10_00iiy")
+region_rect = Rect2(480, 288, 96, 96)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_if8hj"]
+content_margin_right = 96.0
+content_margin_bottom = 96.0
+texture = ExtResource("10_00iiy")
+region_rect = Rect2(480, 288, 96, 96)
+modulate_color = Color(0.5, 0.5, 0.5, 1)
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_gpaty"]
 texture = ExtResource("10_00iiy")
 region_rect = Rect2(384, 480, 96, 96)
 
-[node name="Level_Editor" type="Node2D" unique_id=950079170 node_paths=PackedStringArray("camera", "level", "select_box", "del_box", "select_shape", "verify_shape", "delete_button", "create_button", "edit_button", "pan_button", "debug_label", "keep_slct_button", "edit_options", "choose_option", "canvas_layer")]
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_uc8cx"]
+texture = ExtResource("10_00iiy")
+region_rect = Rect2(384, 480, 96, 96)
+modulate_color = Color(0.5, 0.5, 0.5, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_x7b2m"]
+texture = ExtResource("10_00iiy")
+region_rect = Rect2(384, 480, 96, 96)
+modulate_color = Color(0.5, 0.5, 0.5, 1)
+
+[node name="Level_Editor" type="Node2D" unique_id=950079170 node_paths=PackedStringArray("camera", "level", "select_box", "del_box", "select_shape", "verify_shape", "delete_button", "create_button", "edit_button", "pan_button", "multi_select_button", "debug_label", "edit_options", "choose_option", "canvas_layer", "scale_visuals", "size_button", "scale_line_x", "scale_line_y", "scale_vertex_x", "scale_vertex_y")]
 show_behind_parent = true
 script = ExtResource("1_mcpey")
-board_size = Rect2(-12800, -12800, 25600, 12800)
-cell_size = Vector2i(64, 64)
 camera = NodePath("Camera2D")
 level = NodePath("Level")
 select_box = NodePath("CanvasLayer2/ColorRect")
@@ -161,17 +258,22 @@ delete_button = NodePath("CanvasLayer/Panel/VSeparator/VSplitContainer/HBoxConta
 create_button = NodePath("CanvasLayer/Panel/VSeparator/VSplitContainer/HBoxContainer2/create")
 edit_button = NodePath("CanvasLayer/Panel/VSeparator/VSplitContainer/HBoxContainer/edit")
 pan_button = NodePath("CanvasLayer/Panel/VSeparator/VSplitContainer/HBoxContainer/pan")
-debug_label = NodePath("CanvasLayer/Panel2/Label")
-keep_slct_button = NodePath("CanvasLayer/Panel/VSeparator/VBoxContainer/Control/keepslctButton")
+multi_select_button = NodePath("CanvasLayer/Panel/VSeparator/VBoxContainer/Control/Button")
+debug_label = NodePath("CanvasLayer/Panel2/MarginContainer/HBoxContainer/Label")
 edit_options = NodePath("CanvasLayer/Panel/VSeparator/Container/EditOptions")
 choose_option = NodePath("CanvasLayer/Panel/VSeparator/Container/choosecreate")
 canvas_layer = NodePath("CanvasLayer")
-color_panel = ExtResource("2_gpaty")
+color_panel = ExtResource("2_x7b2m")
+scale_visuals = NodePath("")
+size_button = NodePath("CanvasLayer/Panel/VSeparator/Container/EditOptions/MarginContainer/VBoxContainer/HBoxContainer2/scale")
+scale_line_x = NodePath("CanvasLayer2/ScaleVisuals/Line2D2")
+scale_line_y = NodePath("CanvasLayer2/ScaleVisuals/Line2D")
+scale_vertex_x = NodePath("CanvasLayer2/ScaleVisuals/Line2D/TextureButton")
+scale_vertex_y = NodePath("CanvasLayer2/ScaleVisuals/Line2D2/TextureButton")
 metadata/_edit_vertical_guides_ = [-316.0]
 
 [node name="Level" type="Node2D" parent="." unique_id=740654125 groups=["level"]]
 script = ExtResource("5_8r5fv")
-level_data = SubResource("Resource_x7b2m")
 
 [node name="CanvasLayer2" type="CanvasLayer" parent="." unique_id=2146783104]
 layer = 51
@@ -208,6 +310,37 @@ disabled = true
 [node name="VerifyShape" type="CollisionShape2D" parent="CanvasLayer2/ColorRect/Control/verifyarea" unique_id=1172144857]
 shape = SubResource("RectangleShape2D_o2ih5")
 
+[node name="ScaleVisuals" type="ReferenceRect" parent="CanvasLayer2" unique_id=779529970]
+
+[node name="Line2D" type="Line2D" parent="CanvasLayer2/ScaleVisuals" unique_id=78259380]
+points = PackedVector2Array(0, 0, 48, 0)
+default_color = Color(0.07508278, 0, 1, 1)
+begin_cap_mode = 2
+end_cap_mode = 2
+
+[node name="TextureButton" type="TextureButton" parent="CanvasLayer2/ScaleVisuals/Line2D" unique_id=361311165 node_paths=PackedStringArray("debug_label")]
+offset_top = -48.0
+offset_right = 96.0
+offset_bottom = 48.0
+disabled = true
+texture_normal = ExtResource("5_uc8cx")
+script = ExtResource("6_x7b2m")
+debug_label = NodePath("../../../../CanvasLayer/Panel2/MarginContainer/HBoxContainer/Label")
+
+[node name="Line2D2" type="Line2D" parent="CanvasLayer2/ScaleVisuals" unique_id=533390605]
+points = PackedVector2Array(0, 0, 0, 48)
+default_color = Color(1, 0, 0, 1)
+begin_cap_mode = 2
+end_cap_mode = 2
+
+[node name="TextureButton" type="TextureButton" parent="CanvasLayer2/ScaleVisuals/Line2D2" unique_id=1402438468]
+offset_left = -48.0
+offset_right = 48.0
+offset_bottom = 96.0
+disabled = true
+texture_normal = ExtResource("5_uc8cx")
+script = ExtResource("6_x7b2m")
+
 [node name="Camera2D" type="Camera2D" parent="." unique_id=784016661]
 
 [node name="deletebox" type="Area2D" parent="." unique_id=1522775944]
@@ -221,7 +354,7 @@ layer = 52
 
 [node name="Panel" type="Panel" parent="CanvasLayer" unique_id=1139401277]
 anchors_preset = -1
-anchor_top = 0.75
+anchor_top = 0.7
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
@@ -256,39 +389,28 @@ layout_mode = 2
 [node name="Control" type="Control" parent="CanvasLayer/Panel/VSeparator/VBoxContainer" unique_id=382058575]
 layout_mode = 2
 
-[node name="keepslctButton" type="TouchScreenButton" parent="CanvasLayer/Panel/VSeparator/VBoxContainer/Control" unique_id=1296131632]
+[node name="Button" type="Button" parent="CanvasLayer/Panel/VSeparator/VBoxContainer/Control" unique_id=954242182]
 process_mode = 4
-modulate = Color(0, 0, 0, 0)
-position = Vector2(74, 0)
-shape = SubResource("RectangleShape2D_v4gox")
-
-[node name="ColorRect" type="ColorRect" parent="CanvasLayer/Panel/VSeparator/VBoxContainer/Control/keepslctButton" unique_id=801762526]
-anchors_preset = 8
-anchor_left = 0.5
+layout_mode = 1
+anchors_preset = -1
 anchor_top = 0.5
-anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -74.0
-offset_top = -32.0
-offset_right = 74.0
-offset_bottom = 32.0
-grow_horizontal = 2
+offset_left = 48.0
+offset_top = -48.0
+offset_right = 144.0
+offset_bottom = 48.0
 grow_vertical = 2
-color = Color(0, 0, 1, 1)
+theme_override_styles/normal = SubResource("StyleBoxTexture_2qxmy")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_vj588")
+theme_override_styles/hover = SubResource("StyleBoxTexture_2qxmy")
+theme_override_styles/hover_pressed = SubResource("StyleBoxTexture_vj588")
+toggle_mode = true
 
-[node name="Label" type="Label" parent="CanvasLayer/Panel/VSeparator/VBoxContainer/Control/keepslctButton" unique_id=864928867]
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -53.0
-offset_top = -11.5
-offset_right = 53.0
-offset_bottom = 11.5
-grow_horizontal = 2
-grow_vertical = 2
-text = "keep selected"
+[node name="Sprite2D" type="Sprite2D" parent="CanvasLayer/Panel/VSeparator/VBoxContainer/Control/Button" unique_id=1678038112]
+texture = ExtResource("10_00iiy")
+centered = false
+region_enabled = true
+region_rect = Rect2(576, 384, 96, 96)
 
 [node name="Container" type="Control" parent="CanvasLayer/Panel/VSeparator" unique_id=1947668107]
 layout_mode = 1
@@ -308,7 +430,7 @@ theme = SubResource("Theme_l2il0")
 theme_override_styles/panel = SubResource("StyleBoxEmpty_eopj8")
 
 [node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/Panel/VSeparator/Container/EditOptions" unique_id=666743717]
-custom_minimum_size = Vector2(0, 32)
+custom_minimum_size = Vector2(960, 270)
 layout_mode = 2
 theme_override_constants/margin_left = 84
 theme_override_constants/margin_top = 26
@@ -317,6 +439,7 @@ theme_override_constants/margin_right = 84
 [node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/Panel/VSeparator/Container/EditOptions/MarginContainer" unique_id=1938175374]
 layout_mode = 2
 theme_override_constants/separation = 20
+alignment = 1
 
 [node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/Panel/VSeparator/Container/EditOptions/MarginContainer/VBoxContainer" unique_id=756537138]
 custom_minimum_size = Vector2(0, 64)
@@ -333,21 +456,11 @@ centered = false
 region_enabled = true
 region_rect = Rect2(0, 0, 96, 96)
 
-[node name="Label" type="Label" parent="CanvasLayer/Panel/VSeparator/Container/EditOptions/MarginContainer/VBoxContainer/HBoxContainer/delete" unique_id=859609125]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -28.5
-offset_top = -11.5
-offset_right = 28.5
-offset_bottom = 11.5
-grow_horizontal = 2
-grow_vertical = 2
-text = "DELETE"
-label_settings = ExtResource("9_k2de1")
+[node name="Sprite2D" type="Sprite2D" parent="CanvasLayer/Panel/VSeparator/Container/EditOptions/MarginContainer/VBoxContainer/HBoxContainer/delete/ColorRect" unique_id=1261587947]
+texture = ExtResource("10_00iiy")
+centered = false
+region_enabled = true
+region_rect = Rect2(576, 0, 96, 96)
 
 [node name="moveleft" type="Control" parent="CanvasLayer/Panel/VSeparator/Container/EditOptions/MarginContainer/VBoxContainer/HBoxContainer" unique_id=948540097]
 custom_minimum_size = Vector2(96, 96)
@@ -387,24 +500,43 @@ centered = false
 region_enabled = true
 region_rect = Rect2(0, 96, 96, 96)
 
-[node name="rotateclockwise" type="Control" parent="CanvasLayer/Panel/VSeparator/Container/EditOptions/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1446998735]
+[node name="90CW" type="Control" parent="CanvasLayer/Panel/VSeparator/Container/EditOptions/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1446998735]
 custom_minimum_size = Vector2(96, 96)
 clip_contents = true
 layout_mode = 2
 script = ExtResource("11_8u30k")
 angl = 90.0
 
-[node name="Sprite2D" type="Sprite2D" parent="CanvasLayer/Panel/VSeparator/Container/EditOptions/MarginContainer/VBoxContainer/HBoxContainer/rotateclockwise" unique_id=1532289280]
+[node name="Sprite2D" type="Sprite2D" parent="CanvasLayer/Panel/VSeparator/Container/EditOptions/MarginContainer/VBoxContainer/HBoxContainer/90CW" unique_id=1532289280]
 texture = ExtResource("10_00iiy")
 centered = false
 region_enabled = true
 region_rect = Rect2(0, 0, 96, 96)
 
-[node name="Sprite2D" type="Sprite2D" parent="CanvasLayer/Panel/VSeparator/Container/EditOptions/MarginContainer/VBoxContainer/HBoxContainer/rotateclockwise/Sprite2D" unique_id=981100798]
+[node name="Sprite2D" type="Sprite2D" parent="CanvasLayer/Panel/VSeparator/Container/EditOptions/MarginContainer/VBoxContainer/HBoxContainer/90CW/Sprite2D" unique_id=981100798]
 texture = ExtResource("10_00iiy")
 centered = false
 region_enabled = true
 region_rect = Rect2(96, 0, 96, 96)
+
+[node name="90CCW" type="Control" parent="CanvasLayer/Panel/VSeparator/Container/EditOptions/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1269055513]
+custom_minimum_size = Vector2(96, 96)
+clip_contents = true
+layout_mode = 2
+script = ExtResource("11_8u30k")
+angl = -90.0
+
+[node name="Sprite2D" type="Sprite2D" parent="CanvasLayer/Panel/VSeparator/Container/EditOptions/MarginContainer/VBoxContainer/HBoxContainer/90CCW" unique_id=1205894319]
+texture = ExtResource("10_00iiy")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 96, 96)
+
+[node name="Sprite2D" type="Sprite2D" parent="CanvasLayer/Panel/VSeparator/Container/EditOptions/MarginContainer/VBoxContainer/HBoxContainer/90CCW/Sprite2D" unique_id=462974781]
+texture = ExtResource("10_00iiy")
+centered = false
+region_enabled = true
+region_rect = Rect2(192, 0, 96, 96)
 
 [node name="moveLeft" type="Control" parent="CanvasLayer/Panel/VSeparator/Container/EditOptions/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1335523188]
 custom_minimum_size = Vector2(96, 96)
@@ -476,23 +608,11 @@ centered = false
 region_enabled = true
 region_rect = Rect2(0, 0, 96, 96)
 
-[node name="Label" type="Label" parent="CanvasLayer/Panel/VSeparator/Container/EditOptions/MarginContainer/VBoxContainer/HBoxContainer2/deselect" unique_id=727988723]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -28.0
-offset_top = -24.5
-offset_right = 28.0
-offset_bottom = 24.5
-grow_horizontal = 2
-grow_vertical = 2
-text = "DE-
-SELECT"
-label_settings = ExtResource("9_k2de1")
-vertical_alignment = 1
+[node name="ColorRect2" type="Sprite2D" parent="CanvasLayer/Panel/VSeparator/Container/EditOptions/MarginContainer/VBoxContainer/HBoxContainer2/deselect" unique_id=1896101372]
+texture = ExtResource("10_00iiy")
+centered = false
+region_enabled = true
+region_rect = Rect2(576, 96, 96, 96)
 
 [node name="moveup" type="Control" parent="CanvasLayer/Panel/VSeparator/Container/EditOptions/MarginContainer/VBoxContainer/HBoxContainer2" unique_id=107536214]
 custom_minimum_size = Vector2(96, 96)
@@ -532,24 +652,65 @@ centered = false
 region_enabled = true
 region_rect = Rect2(288, 96, 96, 96)
 
-[node name="rotatecounterclockwise" type="Control" parent="CanvasLayer/Panel/VSeparator/Container/EditOptions/MarginContainer/VBoxContainer/HBoxContainer2" unique_id=1078201667]
+[node name="45CW" type="Control" parent="CanvasLayer/Panel/VSeparator/Container/EditOptions/MarginContainer/VBoxContainer/HBoxContainer2/movedown" unique_id=1078201667]
 custom_minimum_size = Vector2(96, 96)
 clip_contents = true
-layout_mode = 2
+anchors_preset = 0
+offset_left = 116.0
+offset_right = 212.0
+offset_bottom = 96.0
 script = ExtResource("11_8u30k")
-angl = -90.0
+angl = 45.0
 
-[node name="Sprite2D" type="Sprite2D" parent="CanvasLayer/Panel/VSeparator/Container/EditOptions/MarginContainer/VBoxContainer/HBoxContainer2/rotatecounterclockwise" unique_id=550333728]
+[node name="Sprite2D" type="Sprite2D" parent="CanvasLayer/Panel/VSeparator/Container/EditOptions/MarginContainer/VBoxContainer/HBoxContainer2/movedown/45CW" unique_id=550333728]
 texture = ExtResource("10_00iiy")
 centered = false
 region_enabled = true
 region_rect = Rect2(0, 0, 96, 96)
 
-[node name="Sprite2D" type="Sprite2D" parent="CanvasLayer/Panel/VSeparator/Container/EditOptions/MarginContainer/VBoxContainer/HBoxContainer2/rotatecounterclockwise/Sprite2D" unique_id=1982353718]
+[node name="Sprite2D" type="Sprite2D" parent="CanvasLayer/Panel/VSeparator/Container/EditOptions/MarginContainer/VBoxContainer/HBoxContainer2/movedown/45CW/Sprite2D" unique_id=1982353718]
 texture = ExtResource("10_00iiy")
 centered = false
 region_enabled = true
-region_rect = Rect2(192, 0, 96, 96)
+region_rect = Rect2(672, 0, 96, 96)
+
+[node name="45-CCW" type="Control" parent="CanvasLayer/Panel/VSeparator/Container/EditOptions/MarginContainer/VBoxContainer/HBoxContainer2" unique_id=1106780402]
+custom_minimum_size = Vector2(96, 96)
+clip_contents = true
+layout_mode = 2
+script = ExtResource("11_8u30k")
+angl = 45.0
+
+[node name="Sprite2D" type="Sprite2D" parent="CanvasLayer/Panel/VSeparator/Container/EditOptions/MarginContainer/VBoxContainer/HBoxContainer2/45-CCW" unique_id=1387530536]
+texture = ExtResource("10_00iiy")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 96, 96)
+
+[node name="Sprite2D" type="Sprite2D" parent="CanvasLayer/Panel/VSeparator/Container/EditOptions/MarginContainer/VBoxContainer/HBoxContainer2/45-CCW/Sprite2D" unique_id=1298103419]
+texture = ExtResource("10_00iiy")
+centered = false
+region_enabled = true
+region_rect = Rect2(672, 0, 96, 96)
+
+[node name="45-CCW2" type="Control" parent="CanvasLayer/Panel/VSeparator/Container/EditOptions/MarginContainer/VBoxContainer/HBoxContainer2" unique_id=1281834408]
+custom_minimum_size = Vector2(96, 96)
+clip_contents = true
+layout_mode = 2
+script = ExtResource("11_8u30k")
+angl = -45.0
+
+[node name="Sprite2D" type="Sprite2D" parent="CanvasLayer/Panel/VSeparator/Container/EditOptions/MarginContainer/VBoxContainer/HBoxContainer2/45-CCW2" unique_id=1193317592]
+texture = ExtResource("10_00iiy")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 96, 96)
+
+[node name="Sprite2D" type="Sprite2D" parent="CanvasLayer/Panel/VSeparator/Container/EditOptions/MarginContainer/VBoxContainer/HBoxContainer2/45-CCW2/Sprite2D" unique_id=1427571204]
+texture = ExtResource("10_00iiy")
+centered = false
+region_enabled = true
+region_rect = Rect2(672, 96, 96, 96)
 
 [node name="moveUp" type="Control" parent="CanvasLayer/Panel/VSeparator/Container/EditOptions/MarginContainer/VBoxContainer/HBoxContainer2" unique_id=986981334]
 custom_minimum_size = Vector2(96, 96)
@@ -589,8 +750,24 @@ centered = false
 region_enabled = true
 region_rect = Rect2(288, 192, 96, 96)
 
+[node name="scale" type="Button" parent="CanvasLayer/Panel/VSeparator/Container/EditOptions/MarginContainer/VBoxContainer/HBoxContainer2" unique_id=242546766]
+custom_minimum_size = Vector2(96, 96)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxTexture_w8udk")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_m5v5t")
+theme_override_styles/hover = SubResource("StyleBoxTexture_w8udk")
+theme_override_styles/hover_pressed = SubResource("StyleBoxTexture_m5v5t")
+toggle_mode = true
+
+[node name="Sprite2D2" type="Sprite2D" parent="CanvasLayer/Panel/VSeparator/Container/EditOptions/MarginContainer/VBoxContainer/HBoxContainer2/scale" unique_id=1581075867]
+texture = ExtResource("10_00iiy")
+centered = false
+region_enabled = true
+region_rect = Rect2(672, 192, 96, 96)
+
 [node name="choosecreate" type="VSplitContainer" parent="CanvasLayer/Panel/VSeparator/Container" unique_id=1296128838]
 process_mode = 4
+visible = false
 layout_mode = 1
 anchors_preset = -1
 anchor_right = 1.0
@@ -646,13 +823,13 @@ custom_minimum_size = Vector2(96, 96)
 layout_mode = 2
 script = ExtResource("13_gpaty")
 properties = {
-"SelectShape": SubResource("RectangleShape2D_k2de1"),
-"box": SubResource("RectangleShape2D_8u30k"),
+"box": 0,
 "centered": true,
 "default_col_group_1": SubResource("Resource_ijnv6"),
 "default_col_group_2": SubResource("Resource_uc8cx"),
 "region": Rect2(0, 0, 96, 96),
-"texture": ExtResource("14_ijnv6"),
+"selection_shape": 0,
+"text_id": 0,
 "zone": Rect2(-64, -64, 128, 128)
 }
 
@@ -676,13 +853,13 @@ custom_minimum_size = Vector2(96, 96)
 layout_mode = 2
 script = ExtResource("13_gpaty")
 properties = {
-"SelectShape": SubResource("RectangleShape2D_k2de1"),
-"box": SubResource("RectangleShape2D_8u30k"),
+"box": 0,
 "centered": true,
 "default_col_group_1": SubResource("Resource_ijnv6"),
 "default_col_group_2": SubResource("Resource_uc8cx"),
 "region": Rect2(0, 192, 96, 96),
-"texture": ExtResource("14_ijnv6"),
+"selection_shape": 0,
+"text_id": 0,
 "zone": Rect2(-64, -64, 128, 128)
 }
 
@@ -706,13 +883,13 @@ custom_minimum_size = Vector2(96, 96)
 layout_mode = 2
 script = ExtResource("13_gpaty")
 properties = {
-"SelectShape": SubResource("RectangleShape2D_k2de1"),
-"box": SubResource("RectangleShape2D_8u30k"),
+"box": 0,
 "centered": true,
 "default_col_group_1": SubResource("Resource_ijnv6"),
 "default_col_group_2": SubResource("Resource_uc8cx"),
 "region": Rect2(192, 288, 96, 96),
-"texture": ExtResource("14_ijnv6"),
+"selection_shape": 0,
+"text_id": 0,
 "zone": Rect2(-64, -64, 128, 128)
 }
 
@@ -736,13 +913,13 @@ custom_minimum_size = Vector2(96, 96)
 layout_mode = 2
 script = ExtResource("13_gpaty")
 properties = {
-"SelectShape": SubResource("RectangleShape2D_k2de1"),
-"box": SubResource("RectangleShape2D_8u30k"),
+"box": 0,
 "centered": true,
 "default_col_group_1": SubResource("Resource_ijnv6"),
 "default_col_group_2": SubResource("Resource_uc8cx"),
 "region": Rect2(96, 96, 96, 96),
-"texture": ExtResource("14_ijnv6"),
+"selection_shape": 0,
+"text_id": 0,
 "zone": Rect2(-64, -64, 128, 128)
 }
 
@@ -766,13 +943,13 @@ custom_minimum_size = Vector2(96, 96)
 layout_mode = 2
 script = ExtResource("13_gpaty")
 properties = {
-"SelectShape": SubResource("RectangleShape2D_k2de1"),
-"box": SubResource("RectangleShape2D_8u30k"),
+"box": 0,
 "centered": true,
 "default_col_group_1": SubResource("Resource_ijnv6"),
 "default_col_group_2": SubResource("Resource_uc8cx"),
 "region": Rect2(192, 0, 96, 96),
-"texture": ExtResource("14_ijnv6"),
+"selection_shape": 0,
+"text_id": 0,
 "zone": Rect2(-64, -64, 128, 128)
 }
 
@@ -796,13 +973,13 @@ custom_minimum_size = Vector2(96, 96)
 layout_mode = 2
 script = ExtResource("13_gpaty")
 properties = {
-"SelectShape": SubResource("RectangleShape2D_k2de1"),
-"box": SubResource("RectangleShape2D_8u30k"),
+"box": 0,
 "centered": true,
 "default_col_group_1": SubResource("Resource_ijnv6"),
 "default_col_group_2": SubResource("Resource_uc8cx"),
 "region": Rect2(96, 192, 96, 96),
-"texture": ExtResource("14_ijnv6"),
+"selection_shape": 0,
+"text_id": 0,
 "zone": Rect2(-64, -64, 128, 128)
 }
 
@@ -826,13 +1003,13 @@ custom_minimum_size = Vector2(96, 96)
 layout_mode = 2
 script = ExtResource("13_gpaty")
 properties = {
-"SelectShape": SubResource("RectangleShape2D_k2de1"),
-"box": SubResource("RectangleShape2D_8u30k"),
+"box": 0,
 "centered": true,
 "default_col_group_1": SubResource("Resource_ijnv6"),
 "default_col_group_2": SubResource("Resource_uc8cx"),
 "region": Rect2(288, 0, 96, 96),
-"texture": ExtResource("14_ijnv6"),
+"selection_shape": 0,
+"text_id": 0,
 "zone": Rect2(-64, -64, 128, 128)
 }
 
@@ -856,13 +1033,14 @@ custom_minimum_size = Vector2(96, 96)
 layout_mode = 2
 script = ExtResource("13_gpaty")
 properties = {
-"SelectShape": SubResource("RectangleShape2D_k2de1"),
-"box": SubResource("RectangleShape2D_8u30k"),
+"box": PackedVector2Array(-48, -48, 48, 48, -48, 48),
 "centered": true,
 "default_col_group_1": SubResource("Resource_ijnv6"),
 "default_col_group_2": SubResource("Resource_uc8cx"),
+"is_polygon": true,
 "region": Rect2(384, 96, 96, 96),
-"texture": ExtResource("14_ijnv6"),
+"selection_shape": 0,
+"text_id": 0,
 "zone": Rect2(-64, -64, 128, 128)
 }
 
@@ -881,6 +1059,68 @@ offset = Vector2(16, 16)
 region_enabled = true
 region_rect = Rect2(384, 96, 96, 96)
 
+[node name="selblock9" type="Control" parent="CanvasLayer/Panel/VSeparator/Container/choosecreate/tabchoose/ScrollContainer/MarginContainer/Vbcontainer/hbcon" unique_id=1876925190]
+custom_minimum_size = Vector2(96, 96)
+layout_mode = 2
+script = ExtResource("13_gpaty")
+properties = {
+"box": PackedVector2Array(48, -48, 48, 48, -48, 48),
+"centered": true,
+"default_col_group_1": SubResource("Resource_ijnv6"),
+"default_col_group_2": SubResource("Resource_uc8cx"),
+"is_polygon": true,
+"region": Rect2(288, 192, 96, 96),
+"selection_shape": 0,
+"text_id": 0,
+"zone": Rect2(-64, -64, 128, 128)
+}
+
+[node name="Sprite2D" type="Sprite2D" parent="CanvasLayer/Panel/VSeparator/Container/choosecreate/tabchoose/ScrollContainer/MarginContainer/Vbcontainer/hbcon/selblock9" unique_id=1863865139]
+texture = ExtResource("10_00iiy")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 96, 96)
+
+[node name="Sprite2D" type="Sprite2D" parent="CanvasLayer/Panel/VSeparator/Container/choosecreate/tabchoose/ScrollContainer/MarginContainer/Vbcontainer/hbcon/selblock9/Sprite2D" unique_id=510221693]
+material = SubResource("ShaderMaterial_k2de1")
+scale = Vector2(0.75, 0.75)
+texture = SubResource("CompressedTexture2D_gpaty")
+centered = false
+offset = Vector2(16, 16)
+region_enabled = true
+region_rect = Rect2(288, 192, 96, 96)
+
+[node name="selblock10" type="Control" parent="CanvasLayer/Panel/VSeparator/Container/choosecreate/tabchoose/ScrollContainer/MarginContainer/Vbcontainer/hbcon" unique_id=1097778176]
+custom_minimum_size = Vector2(96, 96)
+layout_mode = 2
+script = ExtResource("13_gpaty")
+properties = {
+"box": PackedVector2Array(-48, -48, 48, 48, -48, 48),
+"centered": true,
+"default_col_group_1": SubResource("Resource_ijnv6"),
+"default_col_group_2": SubResource("Resource_uc8cx"),
+"is_polygon": true,
+"region": Rect2(384, 192, 96, 96),
+"selection_shape": 0,
+"text_id": 0,
+"zone": Rect2(-64, -64, 128, 128)
+}
+
+[node name="Sprite2D" type="Sprite2D" parent="CanvasLayer/Panel/VSeparator/Container/choosecreate/tabchoose/ScrollContainer/MarginContainer/Vbcontainer/hbcon/selblock10" unique_id=864139616]
+texture = ExtResource("10_00iiy")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 96, 96)
+
+[node name="Sprite2D" type="Sprite2D" parent="CanvasLayer/Panel/VSeparator/Container/choosecreate/tabchoose/ScrollContainer/MarginContainer/Vbcontainer/hbcon/selblock10/Sprite2D" unique_id=332125443]
+material = SubResource("ShaderMaterial_k2de1")
+scale = Vector2(0.75, 0.75)
+texture = SubResource("CompressedTexture2D_gpaty")
+centered = false
+offset = Vector2(16, 16)
+region_enabled = true
+region_rect = Rect2(384, 192, 96, 96)
+
 [node name="hbcon2" type="HBoxContainer" parent="CanvasLayer/Panel/VSeparator/Container/choosecreate/tabchoose/ScrollContainer/MarginContainer/Vbcontainer" unique_id=1099256356]
 layout_mode = 2
 theme_override_constants/separation = 20
@@ -890,13 +1130,13 @@ custom_minimum_size = Vector2(96, 96)
 layout_mode = 2
 script = ExtResource("13_gpaty")
 properties = {
-"SelectShape": SubResource("RectangleShape2D_k2de1"),
-"box": SubResource("RectangleShape2D_8u30k"),
+"box": 0,
 "centered": true,
 "default_col_group_1": SubResource("Resource_ijnv6"),
 "default_col_group_2": SubResource("Resource_uc8cx"),
 "region": Rect2(0, 96, 96, 96),
-"texture": ExtResource("14_ijnv6"),
+"selection_shape": 0,
+"text_id": 0,
 "zone": Rect2(-64, -64, 128, 128)
 }
 
@@ -920,13 +1160,13 @@ custom_minimum_size = Vector2(96, 96)
 layout_mode = 2
 script = ExtResource("13_gpaty")
 properties = {
-"SelectShape": SubResource("RectangleShape2D_k2de1"),
-"box": SubResource("RectangleShape2D_8u30k"),
+"box": 0,
 "centered": true,
 "default_col_group_1": SubResource("Resource_ijnv6"),
 "default_col_group_2": SubResource("Resource_uc8cx"),
 "region": Rect2(0, 288, 96, 96),
-"texture": ExtResource("14_ijnv6"),
+"selection_shape": 0,
+"text_id": 0,
 "zone": Rect2(-64, -64, 128, 128)
 }
 
@@ -950,13 +1190,13 @@ custom_minimum_size = Vector2(96, 96)
 layout_mode = 2
 script = ExtResource("13_gpaty")
 properties = {
-"SelectShape": SubResource("RectangleShape2D_k2de1"),
-"box": SubResource("RectangleShape2D_8u30k"),
+"box": 0,
 "centered": true,
 "default_col_group_1": SubResource("Resource_ijnv6"),
 "default_col_group_2": SubResource("Resource_uc8cx"),
 "region": Rect2(192, 192, 96, 96),
-"texture": ExtResource("14_ijnv6"),
+"selection_shape": 0,
+"text_id": 0,
 "zone": Rect2(-64, -64, 128, 128)
 }
 
@@ -980,13 +1220,13 @@ custom_minimum_size = Vector2(96, 96)
 layout_mode = 2
 script = ExtResource("13_gpaty")
 properties = {
-"SelectShape": SubResource("RectangleShape2D_k2de1"),
-"box": SubResource("RectangleShape2D_8u30k"),
+"box": 0,
 "centered": true,
 "default_col_group_1": SubResource("Resource_ijnv6"),
 "default_col_group_2": SubResource("Resource_uc8cx"),
 "region": Rect2(96, 0, 96, 96),
-"texture": ExtResource("14_ijnv6"),
+"selection_shape": 0,
+"text_id": 0,
 "zone": Rect2(-64, -64, 128, 128)
 }
 
@@ -1010,13 +1250,13 @@ custom_minimum_size = Vector2(96, 96)
 layout_mode = 2
 script = ExtResource("13_gpaty")
 properties = {
-"SelectShape": SubResource("RectangleShape2D_k2de1"),
-"box": SubResource("RectangleShape2D_8u30k"),
+"box": 0,
 "centered": true,
 "default_col_group_1": SubResource("Resource_ijnv6"),
 "default_col_group_2": SubResource("Resource_uc8cx"),
 "region": Rect2(192, 96, 96, 96),
-"texture": ExtResource("14_ijnv6"),
+"selection_shape": 0,
+"text_id": 0,
 "zone": Rect2(-64, -64, 128, 128)
 }
 
@@ -1040,13 +1280,13 @@ custom_minimum_size = Vector2(96, 96)
 layout_mode = 2
 script = ExtResource("13_gpaty")
 properties = {
-"SelectShape": SubResource("RectangleShape2D_k2de1"),
-"box": SubResource("RectangleShape2D_8u30k"),
+"box": 0,
 "centered": true,
 "default_col_group_1": SubResource("Resource_ijnv6"),
 "default_col_group_2": SubResource("Resource_uc8cx"),
 "region": Rect2(288, 96, 96, 96),
-"texture": ExtResource("14_ijnv6"),
+"selection_shape": 0,
+"text_id": 0,
 "zone": Rect2(-64, -64, 128, 128)
 }
 
@@ -1070,13 +1310,13 @@ custom_minimum_size = Vector2(96, 96)
 layout_mode = 2
 script = ExtResource("13_gpaty")
 properties = {
-"SelectShape": SubResource("RectangleShape2D_k2de1"),
-"box": SubResource("RectangleShape2D_8u30k"),
+"box": 0,
 "centered": true,
 "default_col_group_1": SubResource("Resource_ijnv6"),
 "default_col_group_2": SubResource("Resource_uc8cx"),
 "region": Rect2(384, 0, 96, 96),
-"texture": ExtResource("14_ijnv6"),
+"selection_shape": 0,
+"text_id": 0,
 "zone": Rect2(-64, -64, 128, 128)
 }
 
@@ -1095,29 +1335,98 @@ offset = Vector2(16, 16)
 region_enabled = true
 region_rect = Rect2(384, 0, 96, 96)
 
-[node name="selblock8" type="Control" parent="CanvasLayer/Panel/VSeparator/Container/choosecreate/tabchoose/ScrollContainer/MarginContainer/Vbcontainer/hbcon2" unique_id=2011319522]
+[node name="selblock8" type="Control" parent="CanvasLayer/Panel/VSeparator/Container/choosecreate/tabchoose/ScrollContainer/MarginContainer/Vbcontainer/hbcon2" unique_id=1736986991]
 custom_minimum_size = Vector2(96, 96)
 layout_mode = 2
 script = ExtResource("13_gpaty")
-type = 1
 properties = {
-"SelectShape": SubResource("RectangleShape2D_gpaty"),
+"box": PackedVector2Array(48, -48, 48, 48, -48, 48),
+"centered": true,
+"default_col_group_1": SubResource("Resource_ijnv6"),
+"default_col_group_2": SubResource("Resource_uc8cx"),
+"is_polygon": true,
+"region": Rect2(480, 0, 96, 96),
+"selection_shape": 0,
+"text_id": 0,
 "zone": Rect2(-64, -64, 128, 128)
 }
 
-[node name="Sprite2D" type="Sprite2D" parent="CanvasLayer/Panel/VSeparator/Container/choosecreate/tabchoose/ScrollContainer/MarginContainer/Vbcontainer/hbcon2/selblock8" unique_id=1662309596]
+[node name="Sprite2D" type="Sprite2D" parent="CanvasLayer/Panel/VSeparator/Container/choosecreate/tabchoose/ScrollContainer/MarginContainer/Vbcontainer/hbcon2/selblock8" unique_id=1927236709]
 texture = ExtResource("10_00iiy")
 centered = false
 region_enabled = true
 region_rect = Rect2(0, 0, 96, 96)
 
-[node name="Sprite2D" type="Sprite2D" parent="CanvasLayer/Panel/VSeparator/Container/choosecreate/tabchoose/ScrollContainer/MarginContainer/Vbcontainer/hbcon2/selblock8/Sprite2D" unique_id=1678958084]
+[node name="Sprite2D" type="Sprite2D" parent="CanvasLayer/Panel/VSeparator/Container/choosecreate/tabchoose/ScrollContainer/MarginContainer/Vbcontainer/hbcon2/selblock8/Sprite2D" unique_id=707611758]
+material = SubResource("ShaderMaterial_k2de1")
 scale = Vector2(0.75, 0.75)
 texture = SubResource("CompressedTexture2D_gpaty")
 centered = false
 offset = Vector2(16, 16)
 region_enabled = true
-region_rect = Rect2(0, 384, 96, 96)
+region_rect = Rect2(480, 0, 96, 96)
+
+[node name="selblock9" type="Control" parent="CanvasLayer/Panel/VSeparator/Container/choosecreate/tabchoose/ScrollContainer/MarginContainer/Vbcontainer/hbcon2" unique_id=2036340860]
+custom_minimum_size = Vector2(96, 96)
+layout_mode = 2
+script = ExtResource("13_gpaty")
+properties = {
+"box": PackedVector2Array(-48, -48, 48, -48, 48, 48),
+"centered": true,
+"default_col_group_1": SubResource("Resource_ijnv6"),
+"default_col_group_2": SubResource("Resource_uc8cx"),
+"is_polygon": true,
+"region": Rect2(288, 288, 96, 96),
+"selection_shape": 0,
+"text_id": 0,
+"zone": Rect2(-64, -64, 128, 128)
+}
+
+[node name="Sprite2D" type="Sprite2D" parent="CanvasLayer/Panel/VSeparator/Container/choosecreate/tabchoose/ScrollContainer/MarginContainer/Vbcontainer/hbcon2/selblock9" unique_id=294930]
+texture = ExtResource("10_00iiy")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 96, 96)
+
+[node name="Sprite2D" type="Sprite2D" parent="CanvasLayer/Panel/VSeparator/Container/choosecreate/tabchoose/ScrollContainer/MarginContainer/Vbcontainer/hbcon2/selblock9/Sprite2D" unique_id=611491150]
+material = SubResource("ShaderMaterial_k2de1")
+scale = Vector2(0.75, 0.75)
+texture = SubResource("CompressedTexture2D_gpaty")
+centered = false
+offset = Vector2(16, 16)
+region_enabled = true
+region_rect = Rect2(288, 288, 96, 96)
+
+[node name="selblock10" type="Control" parent="CanvasLayer/Panel/VSeparator/Container/choosecreate/tabchoose/ScrollContainer/MarginContainer/Vbcontainer/hbcon2" unique_id=866555297]
+custom_minimum_size = Vector2(96, 96)
+layout_mode = 2
+script = ExtResource("13_gpaty")
+properties = {
+"box": PackedVector2Array(-48, -48, 48, -48, -48, 48),
+"centered": true,
+"default_col_group_1": SubResource("Resource_ijnv6"),
+"default_col_group_2": SubResource("Resource_uc8cx"),
+"is_polygon": true,
+"region": Rect2(384, 288, 96, 96),
+"selection_shape": 0,
+"text_id": 0,
+"zone": Rect2(-64, -64, 128, 128)
+}
+
+[node name="Sprite2D" type="Sprite2D" parent="CanvasLayer/Panel/VSeparator/Container/choosecreate/tabchoose/ScrollContainer/MarginContainer/Vbcontainer/hbcon2/selblock10" unique_id=482496882]
+texture = ExtResource("10_00iiy")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 96, 96)
+
+[node name="Sprite2D" type="Sprite2D" parent="CanvasLayer/Panel/VSeparator/Container/choosecreate/tabchoose/ScrollContainer/MarginContainer/Vbcontainer/hbcon2/selblock10/Sprite2D" unique_id=34045442]
+material = SubResource("ShaderMaterial_k2de1")
+scale = Vector2(0.75, 0.75)
+texture = SubResource("CompressedTexture2D_gpaty")
+centered = false
+offset = Vector2(16, 16)
+region_enabled = true
+region_rect = Rect2(384, 288, 96, 96)
 
 [node name="Control" type="Control" parent="CanvasLayer/Panel/VSeparator/Container" unique_id=252362484]
 anchors_preset = 0
@@ -1188,31 +1497,102 @@ anchors_preset = -1
 anchor_right = 1.0
 offset_bottom = 96.0
 
-[node name="Label" type="Label" parent="CanvasLayer/Panel2" unique_id=314399776]
-layout_mode = 0
-offset_right = 55.0
-offset_bottom = 23.0
-text = "stretch"
-metadata/_edit_use_anchors_ = true
-
-[node name="Button" type="Button" parent="CanvasLayer/Panel2" unique_id=1465141237]
-custom_minimum_size = Vector2(96, 96)
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/Panel2" unique_id=1884404702]
 layout_mode = 1
-anchors_preset = -1
-anchor_left = 1.0
+anchors_preset = 15
 anchor_right = 1.0
-offset_left = -192.0
-offset_right = -96.0
-theme_override_styles/normal = SubResource("StyleBoxTexture_gpaty")
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_right = 20
 
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/Panel2/MarginContainer" unique_id=1061417534]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/Panel2/MarginContainer/HBoxContainer" unique_id=1952296645]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="CanvasLayer/Panel2/MarginContainer/HBoxContainer/HBoxContainer" unique_id=1953573295]
+layout_mode = 2
+text = "Layer :"
+label_settings = SubResource("LabelSettings_x7b2m")
+
+[node name="Button" type="Button" parent="CanvasLayer/Panel2/MarginContainer/HBoxContainer/HBoxContainer" unique_id=1520211909]
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxTexture_ijnv6")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_tn3h4")
+theme_override_styles/hover = SubResource("StyleBoxTexture_ijnv6")
+theme_override_styles/hover_pressed = SubResource("StyleBoxTexture_tn3h4")
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/Panel2/MarginContainer/HBoxContainer/HBoxContainer" unique_id=1108717445]
+layout_mode = 2
+theme_override_constants/margin_top = 6
+theme_override_constants/margin_bottom = 6
+
+[node name="SpinBox" type="SpinBox" parent="CanvasLayer/Panel2/MarginContainer/HBoxContainer/HBoxContainer/MarginContainer" unique_id=1328648014]
+layout_mode = 2
+theme = SubResource("Theme_uc8cx")
+theme_override_colors/up_icon_modulate = Color(0, 0, 0, 0)
+theme_override_colors/up_hover_icon_modulate = Color(0, 0, 0, 0)
+theme_override_colors/up_pressed_icon_modulate = Color(0, 0, 0, 0)
+theme_override_colors/up_disabled_icon_modulate = Color(0, 0, 0, 0)
+theme_override_colors/down_icon_modulate = Color(0, 0, 0, 0)
+theme_override_colors/down_hover_icon_modulate = Color(0, 0, 0, 0)
+theme_override_colors/down_pressed_icon_modulate = Color(0, 0, 0, 0)
+theme_override_colors/down_disabled_icon_modulate = Color(0, 0, 0, 0)
+theme_override_constants/buttons_vertical_separation = 0
+theme_override_constants/field_and_buttons_separation = 0
+theme_override_constants/buttons_width = 0
+theme_override_icons/up = SubResource("ImageTexture_ijnv6")
+theme_override_icons/up_hover = SubResource("ImageTexture_uc8cx")
+theme_override_icons/up_pressed = SubResource("ImageTexture_x7b2m")
+theme_override_icons/up_disabled = SubResource("ImageTexture_tn3h4")
+theme_override_icons/down = SubResource("ImageTexture_f6g81")
+theme_override_icons/down_hover = SubResource("ImageTexture_61k8u")
+theme_override_icons/down_pressed = SubResource("ImageTexture_xxrfx")
+theme_override_icons/down_disabled = SubResource("ImageTexture_if8hj")
+min_value = -50.0
+max_value = 50.0
+value = 1.0
+rounded = true
+alignment = 1
+script = ExtResource("15_uc8cx")
+
+[node name="Button2" type="Button" parent="CanvasLayer/Panel2/MarginContainer/HBoxContainer/HBoxContainer" unique_id=584233153]
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxTexture_f6g81")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_61k8u")
+theme_override_styles/hover = SubResource("StyleBoxTexture_xxrfx")
+theme_override_styles/hover_pressed = SubResource("StyleBoxTexture_if8hj")
+
+[node name="Button" type="Button" parent="CanvasLayer/Panel2/MarginContainer/HBoxContainer" unique_id=1465141237]
+custom_minimum_size = Vector2(96, 96)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxTexture_gpaty")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_uc8cx")
+theme_override_styles/hover = SubResource("StyleBoxTexture_gpaty")
+theme_override_styles/hover_pressed = SubResource("StyleBoxTexture_x7b2m")
+
+[node name="Label" type="Label" parent="CanvasLayer/Panel2/MarginContainer/HBoxContainer" unique_id=310763905]
+layout_mode = 2
+
+[connection signal="loaded" from="Level" to="." method="_level_loaded"]
 [connection signal="area_entered" from="CanvasLayer2/ColorRect/Control/verifyarea" to="." method="verify_area_entered"]
 [connection signal="area_exited" from="CanvasLayer2/ColorRect/Control/verifyarea" to="." method="verify_area_exited"]
-[connection signal="released" from="CanvasLayer/Panel/VSeparator/VBoxContainer/Control/keepslctButton" to="." method="_on_keep_selected_button_released"]
+[connection signal="scale_value_changed" from="CanvasLayer2/ScaleVisuals/Line2D/TextureButton" to="." method="scale_x_value_changed"]
+[connection signal="scale_value_changed" from="CanvasLayer2/ScaleVisuals/Line2D2/TextureButton" to="." method="scale_y_value_changed"]
+[connection signal="toggled" from="CanvasLayer/Panel/VSeparator/VBoxContainer/Control/Button" to="." method="toggle_multi_select"]
 [connection signal="gui_input" from="CanvasLayer/Panel/VSeparator/Container/EditOptions/MarginContainer/VBoxContainer/HBoxContainer/delete" to="." method="del_selected_pressed"]
 [connection signal="gui_input" from="CanvasLayer/Panel/VSeparator/Container/EditOptions/MarginContainer/VBoxContainer/HBoxContainer/changeColor" to="." method="change_color_input"]
 [connection signal="gui_input" from="CanvasLayer/Panel/VSeparator/Container/EditOptions/MarginContainer/VBoxContainer/HBoxContainer2/deselect" to="." method="deselect_button_pressed"]
+[connection signal="toggled" from="CanvasLayer/Panel/VSeparator/Container/EditOptions/MarginContainer/VBoxContainer/HBoxContainer2/scale" to="." method="toggle_size_button"]
 [connection signal="gui_input" from="CanvasLayer/Panel/VSeparator/VSplitContainer/HBoxContainer/pan" to="." method="on_pan_button_released"]
 [connection signal="gui_input" from="CanvasLayer/Panel/VSeparator/VSplitContainer/HBoxContainer/edit" to="." method="_on_edit_button_released"]
 [connection signal="gui_input" from="CanvasLayer/Panel/VSeparator/VSplitContainer/HBoxContainer2/delete" to="." method="_on_delete_button_released"]
 [connection signal="gui_input" from="CanvasLayer/Panel/VSeparator/VSplitContainer/HBoxContainer2/create" to="." method="_on_create_button_released"]
-[connection signal="button_up" from="CanvasLayer/Panel2/Button" to="." method="save_data"]
+[connection signal="pressed" from="CanvasLayer/Panel2/MarginContainer/HBoxContainer/HBoxContainer/Button" to="CanvasLayer/Panel2/MarginContainer/HBoxContainer/HBoxContainer/MarginContainer/SpinBox" method="decrement"]
+[connection signal="value_changed" from="CanvasLayer/Panel2/MarginContainer/HBoxContainer/HBoxContainer/MarginContainer/SpinBox" to="." method="_on_spin_box_value_changed"]
+[connection signal="pressed" from="CanvasLayer/Panel2/MarginContainer/HBoxContainer/HBoxContainer/Button2" to="CanvasLayer/Panel2/MarginContainer/HBoxContainer/HBoxContainer/MarginContainer/SpinBox" method="increment"]
+[connection signal="button_up" from="CanvasLayer/Panel2/MarginContainer/HBoxContainer/Button" to="." method="save_data"]

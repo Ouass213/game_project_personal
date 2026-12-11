@@ -17,12 +17,18 @@ extends Node2D
 @export var create_button :Control
 @export var edit_button:Control
 @export var pan_button :Control
+@export var multi_select_button :Button
 @export var debug_label :Label
-@export var keep_slct_button : TouchScreenButton
 @export var edit_options : ScrollContainer
 @export var choose_option : VSplitContainer
 @export var canvas_layer:CanvasLayer
 @export var color_panel: PackedScene
+@export var scale_visuals:ReferenceRect
+@export var size_button:Button
+@export var scale_line_x:Line2D
+@export var scale_line_y:Line2D
+@export var scale_vertex_x: TextureButton
+@export var scale_vertex_y: TextureButton
 @onready var tree:SceneTree=get_tree()
 var selected_nodes:Array[Node]
 var keep_select:bool=false
@@ -33,7 +39,6 @@ var create_drag :Array[Vector2]
 var test:Vector2
 var mode: int =1:set =set_mode
 var touch_points:Dictionary={}
-var UI_touch:Dictionary={}
 var start_dist: float
 var start_zoom :Vector2
 var node_selected:int=0
@@ -41,6 +46,7 @@ var first_node:Node2D
 var node_property:Dictionary
 var was_overlayed:bool=false
 const selected_color : Color = Color(0,1,0)
+const transparent_black:Color=Color(0,0,0,0.2)
 const invisible :Color=Color(0,0,0,0)
 const gr :Color=Color(0.5,0.5,0.5,1)
 const world_limit:int=12800
@@ -60,6 +66,7 @@ var selected_class:String = ""
 var selected_node:Game_Object
 var color_panel_node:Control
 var current_layer:int=51
+var multi_select:bool=false
 func get_camera_rect() -> Rect2:
 	var viewport_size :Vector2= camera.get_viewport().get_visible_rect().size
 	var top_left:Vector2=camera_to_world_pos(Vector2.ZERO)
@@ -81,8 +88,10 @@ func _draw() -> void:
 	if end_drawing_position.y > 0 : end_drawing_position.y = 0
 	for i: int in range(start_drawing_position.x, end_drawing_position.x+1, local_grid_size):
 		draw_line(Vector2(i, start_drawing_position.y) ,Vector2(i, end_drawing_position.y), local_clr, local_width, local_antialias)
+		draw_line(Vector2(i-local_grid_size/2.0, start_drawing_position.y) ,Vector2(i-local_grid_size/2.0, end_drawing_position.y), transparent_black, local_width, local_antialias)
 	for i: int in range(start_drawing_position.y, end_drawing_position.y+1, local_grid_size):
 		draw_line(Vector2(start_drawing_position.x,i),Vector2(end_drawing_position.x,i), local_clr, local_width, local_antialias)
+		draw_line(Vector2(start_drawing_position.x,i-local_grid_size/2.0),Vector2(end_drawing_position.x,i-local_grid_size/2.0), transparent_black, local_width, local_antialias)
 
 
 func select_object(path:String,properties:Dictionary)-> void:
@@ -104,7 +113,7 @@ func create(used_properties:Dictionary,used_class:String) ->Game_Object:
 #translate the input position in the screen to the scene position
 func camera_to_world_pos(input:Vector2)->Vector2:
 	return (camera.get_viewport().get_canvas_transform()).affine_inverse()*input
-func _input(event:InputEvent)->void:
+func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventScreenTouch:
 		world_pos=camera_to_world_pos(event.position)
 		handle_touch(event)
@@ -117,31 +126,26 @@ func handle_touch(event:InputEventScreenTouch)->void:
 	select_shape.disabled=true
 	if event.pressed:
 		touch_points[event.index]= event.position
-		if event.position.y >=UI_limit:
-			UI_touch[event.index]=true
-		else:
-			UI_touch[event.index]=false
-			if mode==2 and touch_points.size()==1:
-				begin_sel=world_pos
-				select_box.position.x=begin_sel.x
-				select_box.position.y=begin_sel.y
+		if mode==2 and touch_points.size()==1:
+			begin_sel=world_pos
+			select_box.position=begin_sel
+			if multi_select:
 				select_box.size = Vector2.ZERO
-				verify_shape.shape.size = select_box.size
 				select_box.show()
-			elif mode ==4 and touch_points.size()==1:
-				del_box.process_mode=Node.PROCESS_MODE_INHERIT
-				del_box.position=world_pos
+			else:select_box.size=Vector2.ONE
+			verify_shape.shape.size = select_box.size
+
+		elif mode ==4 and touch_points.size()==1:
+			del_box.process_mode=Node.PROCESS_MODE_INHERIT
+			del_box.position=world_pos
 	else:
 		if not was_overlayed:
-			if !UI_touch[event.index]:
-				if mode==2 and touch_points.size()==1:
-					if node_selected:
-						handle_selection()
-				elif mode ==4 and touch_points.size()==1:
-					del_box.process_mode=Node.PROCESS_MODE_DISABLED
-				UI_touch.erase(event.index)
-				touch_points.erase(event.index)
-				create_drag.clear()
+			if mode==2 and touch_points.size()==1:
+				handle_selection(bool(node_selected),multi_select)
+			elif mode ==4 and touch_points.size()==1:
+				del_box.process_mode=Node.PROCESS_MODE_DISABLED
+			touch_points.erase(event.index)
+			create_drag.clear()
 		else:was_overlayed=false
 	if touch_points.size()==2:
 		var touch_point_pos:Array=touch_points.values()
@@ -157,25 +161,27 @@ func handle_drag(event:InputEventScreenDrag) -> void:
 		if mode ==1:
 			camera.position-=event.relative*pan_speed/camera.zoom
 			limit_camera()
-		# verify if the input wasn't from the UI
-		elif !UI_touch[event.index]:
+		else:
 			#select object
 			if mode==2:
 				var current_pos:Vector2 =world_pos
-				select_box.show()
-				if begin_sel.x<current_pos.x:
-					select_box.position.x=begin_sel.x
-					select_box.size.x = current_pos.x-begin_sel.x
+				if multi_select:
+					select_box.show()
+					if begin_sel.x<current_pos.x:
+						select_box.position.x=begin_sel.x
+						select_box.size.x = current_pos.x-begin_sel.x
+					else:
+						select_box.position.x=current_pos.x
+						select_box.size.x = begin_sel.x-current_pos.x
+					if begin_sel.y<current_pos.y:
+						select_box.position.y=begin_sel.y
+						select_box.size.y = current_pos.y-begin_sel.y
+					else:
+						select_box.position.y=current_pos.y
+						select_box.size.y = begin_sel.y-current_pos.y
+					verify_shape.shape.size=select_box.size
 				else:
-					select_box.position.x=current_pos.x
-					select_box.size.x = begin_sel.x-current_pos.x
-				if begin_sel.y<current_pos.y:
-					select_box.position.y=begin_sel.y
-					select_box.size.y = current_pos.y-begin_sel.y
-				else:
-					select_box.position.y=current_pos.y
-					select_box.size.y = begin_sel.y-current_pos.y
-				verify_shape.shape.size=select_box.size
+					select_box.position=current_pos
 			# create the selected object
 			elif mode==3:
 				test =((world_pos)/grid_size).floor()*grid_size+Vector2(48,48)
@@ -239,21 +245,42 @@ func _on_delete_button_released(event:InputEvent) -> void:
 			set_mode(4)
 
 #select the objects
-func handle_selection() -> void :
-	if !keep_select:deselect()
-	tree.call_group(in_selection_area,  "select" , selected)
+func handle_selection(any_node_selected:bool,multi:bool) -> void :
+	if any_node_selected :
+		if multi:
+			tree.call_group(in_selection_area,  "select" , selected)
+			update_scale_ui()
+		else:
+			deselect()
+			tree.get_first_node_in_group(in_selection_area).select(selected)
+			update_scale_ui()
 	select_box.hide()
+func scale_x_value_changed(old_value: float, new_value: float) -> void:
+	var scale_offset:float=new_value/old_value
+	var points :PackedVector2Array = scale_line_x.points
+	points[1]=scale_vertex_x.position+Vector2(48,48)
+	scale_line_x.points = points
+	for obj:Game_Object in tree.get_nodes_in_group(selected):
+		obj.scale.x*=scale_offset
+		var pos_offset:Vector2=obj.global_position-scale_visuals.global_position
+		obj.global_position+=pos_offset*(scale_offset-1)
+
+func scale_y_value_changed(old_value: float, new_value: float) -> void:
+	var scale_offset:float=new_value/old_value
+	var points : PackedVector2Array = scale_line_y.points
+	points[1]=scale_vertex_y.position+Vector2(48,48)
+	scale_line_y.points = points
+	for obj:Game_Object in tree.get_nodes_in_group(selected):
+		obj.scale.y*=scale_offset
+		var pos_offset:Vector2=obj.global_position-scale_visuals.global_position
+		obj.global_position+=pos_offset*(scale_offset-1)
 #endregion
 #region Other buttons
-func _on_keep_selected_button_released() -> void:
-	keep_select=!keep_select
-	keep_slct_button.modulate=gr if keep_select else Color.WHITE
 
 func verify_area_entered(area: Area2D) -> void:
 	if area.is_in_group(object_group_name):
 		node_selected+=1
 		area.add_to_group(in_selection_area)
-		pass
 
 func verify_area_exited(area: Area2D) -> void:
 	if area.is_in_group(object_group_name):
@@ -264,7 +291,8 @@ func del_selected_pressed(event: InputEvent) -> void:
 	if event is InputEventScreenTouch:
 		var evt:InputEventScreenTouch=event
 		if not evt.pressed:
-			get_tree().call_group(selected,"queue_free")
+			for node:Game_Object in get_tree().get_nodes_in_group("selected") as Array[Game_Object]:
+				if node is not Player_spawn:node.queue_free()
 
 func deselect() -> void:
 	tree.set_group(selected,"selected",false)
@@ -274,17 +302,17 @@ func deselect_button_pressed(event:InputEvent)->void:
 	if event is InputEventScreenTouch :
 		var evt :InputEventScreenTouch = event 
 		if !evt.pressed:
+			size_button.button_pressed=false
 			deselect()
 #endregion
-
 func set_mode(mod:int)->void:
 	match mod:
 		1:
 			pan_button.modulate=gr
 		2:
 			edit_button.modulate=gr
-			keep_slct_button.process_mode=Node.PROCESS_MODE_ALWAYS
-			keep_slct_button.modulate=Color.WHITE
+			multi_select_button.process_mode=Node.PROCESS_MODE_ALWAYS
+			multi_select_button.show()
 			edit_options.show()
 			edit_options.process_mode=Node.PROCESS_MODE_ALWAYS
 		3:
@@ -293,14 +321,14 @@ func set_mode(mod:int)->void:
 			choose_option.process_mode=Node.PROCESS_MODE_INHERIT
 		4:
 			delete_button.modulate=gr
-	#region If conbination
+#region If conbination
 	if mod !=1:
 		pan_button.modulate=Color.WHITE
 	if mod!=2:
 		edit_button.modulate=Color.WHITE
-		keep_slct_button.modulate=invisible
+		multi_select_button.hide()
 		keep_select=false
-		keep_slct_button.process_mode=Node.PROCESS_MODE_DISABLED
+		multi_select_button.process_mode=Node.PROCESS_MODE_DISABLED
 		edit_options.hide()
 		edit_options.process_mode=Node.PROCESS_MODE_DISABLED
 	if mod!=3:
@@ -340,7 +368,6 @@ func change_color_input(event: InputEvent) -> void:
 		canvas_layer.add_child(color_panel_node)
 		set_process_input(false)
 		del_box.process_mode=Node.PROCESS_MODE_DISABLED
-		UI_touch.clear()
 		touch_points.clear()
 		create_drag.clear()
 		select_box.hide()
@@ -359,12 +386,99 @@ func close_color_panel()->void:
 
 
 func save_data() -> void:
-	var level_data:LevelSaveData=LevelSaveData.new()
+	var level_data:Dictionary={}
 	for n:int in range(101):
 		var layer:CanvasLayer=level.get_child(n)
 		var obj_in_layer:Array[Dictionary]
 		for obj:Game_Object in layer.get_children():
 			obj_in_layer.append(obj.get_save_data())
-		level_data.data[str(layer.name)]=obj_in_layer
-		level_data.data["colors_group"]=level.colors_group
-	ResourceSaver.save(level_data,"res://level_test.res")
+		level_data[str(layer.name)]=obj_in_layer
+	level_data["colors_group"]={}
+	for col_group:String in level.colors_group:
+		var col_group_dic:Dictionary={}
+		var color_copy:bool=level.colors_group[col_group].color_copy
+		col_group_dic["color_copy"]=color_copy
+		if color_copy:
+			col_group_dic["copied_color"]=level.colors_group[col_group].copied_color
+			col_group_dic["h_mod"]=level.colors_group[col_group].h_modifier
+			col_group_dic["s_mod"]=level.colors_group[col_group].s_modifier
+			col_group_dic["v_mod"]=level.colors_group[col_group].v_modifier
+		else:
+			col_group_dic["value"]=level.colors_group[col_group].color.to_html(false)
+		level_data["colors_group"][col_group]=col_group_dic
+	var file:FileAccess=FileAccess.open("user://test.json",FileAccess.WRITE)
+	if file:
+		var json_text:String=JSON.stringify(level_data, "\t")
+		file.store_string(json_text)
+	file.close()
+
+func get_layer(n:int)->CanvasLayer:
+	if n>=0 and n <=100:
+		return level.get_child(n)
+	return 
+
+func _on_spin_box_value_changed(value: float) -> void:
+	for objet:Node in get_layer(current_layer).get_children():
+		objet.modulate.a=0.5
+		objet.selectBox.disabled=true
+	current_layer=int(value)+50
+	for objet :Node in get_layer(current_layer).get_children():
+		objet.modulate.a=1
+		objet.selectBox.disabled=false
+
+
+func _level_loaded() -> void:
+	for i:int in range(101):
+		if i != current_layer:
+			for node:Node in get_layer(i).get_children():
+				node.modulate.a=0.5
+				node.selectBox.disabled=true
+
+
+
+func toggle_multi_select(toggled_on: bool) -> void:
+	multi_select=toggled_on
+
+
+func toggle_size_button(toggled_on: bool) -> void:
+	if !tree.get_node_count_in_group(selected) and toggled_on:
+		size_button.set_pressed_no_signal(false)
+	else:
+		scale_visuals.visible=toggled_on
+		scale_vertex_x.disabled=not toggled_on
+		scale_vertex_y.disabled=not toggled_on
+
+
+func update_scale_ui() -> void:
+	var sel_count:int =tree.get_node_count_in_group(selected)
+	if sel_count==1:
+		scale_visuals.global_position=tree.get_first_node_in_group(selected).global_position
+		scale_line_x.points = PackedVector2Array([Vector2(0,0),Vector2(48,0)])
+		scale_vertex_x.position=Vector2(0,-48)
+		scale_vertex_x.base_vector=Vector2(48,0)
+		scale_line_y.points=PackedVector2Array([Vector2(0,0),Vector2(0,48)])
+		scale_vertex_y.position=Vector2(-48,0)
+		scale_vertex_y.base_vector=Vector2(0,48)
+	elif sel_count>1:
+		var min_x:float=INF
+		var min_y:float=INF
+		var max_x:float=-INF
+		var max_y:float=-INF
+		for obj:Game_Object in tree.get_nodes_in_group(selected):
+			var obj_pos:Vector2=obj.global_position
+			if obj_pos.x>max_x:
+				max_x=obj_pos.x
+			if obj_pos.x<min_x:
+				min_x=obj_pos.x
+			if obj_pos.y>max_y:
+				max_y=obj_pos.y
+			if obj_pos.y<min_y:
+				min_y=obj_pos.y
+		var center:Vector2=Vector2(max_x+min_x,max_y+min_y)/2
+		scale_visuals.global_position=center
+		scale_line_x.points = PackedVector2Array([Vector2(0,0),Vector2(max_x-center.x+48,0)])
+		scale_vertex_x.position=Vector2(max_x-center.x,-48)
+		scale_vertex_x.base_vector=Vector2(max_x-center.x+48,0)
+		scale_line_y.points=PackedVector2Array([Vector2(0,0),Vector2(0,max_y-center.y+48)])
+		scale_vertex_y.position=Vector2(-48,max_y-center.y)
+		scale_vertex_y.base_vector=Vector2(0,max_y-center.y+48)

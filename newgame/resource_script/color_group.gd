@@ -16,12 +16,13 @@ var h_modifier : float = 0.0
 var s_modifier : float = 0.0
 var v_modifier : float = 0.0
 # change the hsv modifier of this ColorGroup and connect this ColorGroup to  another ColorGroup
-func change_hsv(copied_col : ColorGroup ,h_mod:float,s_mod:float,v_mod:float)->  void :
+func change_hsv(copied_col : ColorGroup ,h_mod:float,s_mod:float,v_mod:float,col_group_int:int)->  void :
 	color_copy = true 
 	connected_signal = copied_col.color_changed
 	h_modifier = h_mod
 	s_modifier = s_mod
 	v_modifier = v_mod
+	copied_color=col_group_int
 	if not connected_signal.is_connected(transform_color):
 		connected_signal.connect(transform_color)
 		transform_color(copied_col.color)

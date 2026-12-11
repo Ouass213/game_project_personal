@@ -1,6 +1,12 @@
 @abstract
 extends VisibleOnScreenNotifier2D
 class_name Game_Object
+enum Shapes{
+	NORMAL_SIZE
+}
+enum ObjectTextures{
+	TEXT_1
+}
 var sprite : Sprite2D = Sprite2D.new()
 var selected:bool=false:
 	set(val):
@@ -64,7 +70,7 @@ var can_be_colored : bool:
 		else:
 			sprite.material=null
 		can_be_colored=val
-
+var selectArea :Area2D 
 var color_1 : Color = Color(1,1,1):set = set_color_1 
 var color_2 : Color =Color(1,1,1): set = set_color_2
 const groupname : String ="Game_object"
@@ -72,6 +78,8 @@ const AreaScript : String ="res://script/Object_area.gd"
 #region Editable properties
 var zone : Rect2=Rect2(0,0,0,0)
 var SelectShape  : Shape2D
+var selection_shape:Shapes
+var selectBox : CollisionShape2D
 #endregion
 func set_color_1(color: Color)-> void:
 	if can_be_colored:
@@ -82,13 +90,14 @@ func set_color_2(color: Color)-> void:
 func initialize() -> void :
 	var scr_entered: Callable = Callable(self,"on_screen_entered")
 	var scr_exited : Callable= Callable(self,"on_screen_exited")
-	var selectBox : CollisionShape2D=CollisionShape2D.new()
-	var selectArea :Area2D =Area2D.new()
+	selectBox =CollisionShape2D.new()
+	selectArea =Area2D.new()
 	rect=zone
 	game_object_ready()
 	child=get_child(0)
 	screen_entered.connect(scr_entered)
 	screen_exited.connect(scr_exited)
+	SelectShape=get_shape(selection_shape)
 	selectBox.shape=SelectShape
 	selectArea.add_child(selectBox)
 	selectArea.set_script(load(AreaScript))
@@ -103,10 +112,26 @@ func move(velocity : Vector2)->void :
 @abstract
 func game_object_ready() -> void
 @abstract func get_save_data() -> Dictionary[String ,Variant]
+
 func set_save_data(data :Dictionary)->void:
 	for p:String in data:
 		if p != "type":
-			set(p,data[p])
+			if data[p] is not Dictionary:
+				set(p,data[p])
+			else:
+				var obj_type :String =data[p]["var_type"]
+				match obj_type:
+					"Vector2":
+						set(p,Vector2(data[p]["x"],data[p]["y"]))
+					"Rect2":
+						set(p,Rect2(data[p]["x"],data[p]["y"],data[p]["width"],data[p]["height"]))
+					"Shape":
+						set(p,data[p]["id"] as Shapes)
+					"ObjectTexture":
+						set(p,data[p]["id"] as ObjectTextures)
+					"Vec2Array":
+						set(p,data[p]["value"].map(func(dic:Dictionary)->Vector2:return Vector2(dic["x"],dic["y"])))
+
 func on_screen_entered() -> void:
 	child.show()
 
@@ -117,3 +142,17 @@ func rotate_around(point:Vector2,angl:float)->void:
 	var offset:Vector2=position-point
 	position =point+offset.rotated(angl)
 	rotation+=angl
+func get_texture(id:ObjectTextures)->Texture2D:
+	match id:
+		ObjectTextures.TEXT_1:
+			return load("uid://bvg0kftgrp6ae")
+		_:
+			return null
+func get_shape(id:Shapes)->Shape2D:
+	match id:
+		Shapes.NORMAL_SIZE:
+			var shp:RectangleShape2D=RectangleShape2D.new()
+			shp.size=Vector2(96,96)
+			return shp
+		_:
+			return null

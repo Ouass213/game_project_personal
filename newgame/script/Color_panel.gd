@@ -147,11 +147,11 @@ func col_editor_closed() -> void:
 		if hsv_toggled:
 			var copied_color:int = color_editor_node.copied_color
 			if new_colors_group.has(copied_color):
-				if not get_color_group(copied_color).color_copy :
+				if (not get_color_group(copied_color).color_copy) and copied_color!=current_color_group:
 					var h_md : float = color_editor_node.h_modifier_value
 					var s_md : float = color_editor_node.s_modifier_value
 					var v_md : float = color_editor_node.v_modifier_value
-					new_colors_group[current_color_group].change_hsv(get_color_group(copied_color),h_md,s_md,v_md)
+					new_colors_group[current_color_group].change_hsv(get_color_group(copied_color),h_md,s_md,v_md,copied_color)
 					copied_color_groups[current_color_group]= copied_color
 					if not (copied_color in wanted_color_groups):
 						wanted_color_groups.append(copied_color)

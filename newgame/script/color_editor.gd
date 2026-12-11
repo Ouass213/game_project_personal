@@ -36,6 +36,8 @@ func hsv_modifier_toggled(toggled_on:bool)-> void :
 		h_modifier_edit.value = 0.0
 		s_modifier_edit.value = 0.0
 		v_modifier_edit.value = 0.0
+	else:
+		copy_color_edit.value=1
 	hsv_modifier_toggle = toggled_on
 
 func hue_changed(value:float) ->void:

@@ -95,9 +95,7 @@ text = "Color group id : "
 
 [node name="SpinBox" type="SpinBox" parent="PanelContainer/MarginContainer/HBoxContainer/Control/Copy_color" unique_id=1754939078]
 layout_mode = 2
-min_value = 1.0
 max_value = 999.0
-value = 1.0
 rounded = true
 suffix = " "
 

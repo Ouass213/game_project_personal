@@ -1,32 +1,41 @@
 extends CharacterBody2D
 
 const JUMP_VELOCITY :float= 1000.0
-const ROTATION_SPEED:float=PI*6
+const ROTATION_SPEED:float=PI*1.5
 const LEAVE_ROTATION_SPEED:float=PI
 var was_on_floor :bool=false
-var floor_angle:float
 var current_slide_speed:float
+var floor_angle:float
+var floor_normal:Vector2
 func _physics_process(delta: float) -> void:
 	velocity=get_real_velocity()
 	if is_on_floor():
-		floor_angle=get_floor_angle()
+		floor_normal=get_floor_normal()
+		floor_angle=floor_normal.rotated(PI/2).angle()
 		if not was_on_floor:
 			current_slide_speed=velocity.y
 		if Input.is_action_pressed("jump"):
-			velocity += get_floor_normal()*JUMP_VELOCITY
-			velocity.x*=2
+			var jump_vector:Vector2=floor_normal*JUMP_VELOCITY
+			if not (jump_vector.normalized().distance_squared_to(up_direction)>2):
+				floor_angle=-floor_angle
+			if velocity.y>0:
+				velocity.y=jump_vector.y
+			else:
+				velocity +=jump_vector
 		else:
 			apply_floor_snap()
-			if abs(floor_angle)>=PI/5:
-				velocity=get_floor_normal().rotated(PI/2)*current_slide_speed
-			else:
-				velocity.y=0
-				velocity.x=0
-		rotation=move_toward(rotation,floor_angle,ROTATION_SPEED*delta)
+			velocity=velocity.slide(floor_normal).normalized()*move_toward(velocity.length(),0,abs(sin(floor_angle))*300*delta)
+			if velocity.length()<10:
+				velocity=Vector2.ZERO
+			print(velocity)
+			if rotation!=floor_angle:
+				rotation=move_toward(rotation,rotation+angle_difference(rotation,floor_angle),ROTATION_SPEED*delta)
 		was_on_floor=true
 	else :
 		velocity += get_gravity() * delta
-		rotation=move_toward(rotation,0,LEAVE_ROTATION_SPEED*delta)
+		if not was_on_floor:
+			rotation=rotate_toward(rotation,0,LEAVE_ROTATION_SPEED*delta)
+			apply_floor_snap()
 		velocity.x=move_toward(velocity.x,0,300*delta)
 		was_on_floor=false
 	move_and_slide()

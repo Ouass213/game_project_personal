@@ -9,6 +9,11 @@ func _gui_input(event: InputEvent) -> void:
 	if event is InputEventScreenTouch:
 		var evt :InputEventScreenTouch=event
 		if ! evt.pressed:
-			var first_node:Node2D=tree.get_first_node_in_group(group)
-			var point:Vector2=first_node.position
-			tree.call_group(group,fun,point,angl)
+			var total_pos:Vector2=Vector2.ZERO
+			var n_nodes:int=0
+			for n:Node2D in tree.get_nodes_in_group(group):
+				total_pos+=n.global_position
+				n_nodes+=1
+			if n_nodes>0:
+				var point:Vector2=total_pos/n_nodes
+				tree.call_group(group,fun,point,angl)
