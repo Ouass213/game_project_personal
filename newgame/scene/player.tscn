@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://r6h3vdw22ute"]
+
+[ext_resource type="Script" uid="uid://fdf0ecpot4o" path="res://script/player.gd" id="1_hjaqi"]
+[ext_resource type="Texture2D" uid="uid://bfwoyfmalyd40" path="res://texture/icon0.png" id="1_xo3ru"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hjaqi"]
+size = Vector2(96, 96)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_fvtld"]
+load_path = "res://.godot/imported/icon0.png-ecd78ffc8654bcfd815b84f999d41da3.ctex"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fvtld"]
+size = Vector2(96, 1)
+
+[node name="CharacterBody2D" type="CharacterBody2D" unique_id=1612396657]
+script = ExtResource("1_hjaqi")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1679719646]
+shape = SubResource("RectangleShape2D_hjaqi")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2026485889]
+scale = Vector2(1.5, 1.5)
+texture = SubResource("CompressedTexture2D_fvtld")
+region_enabled = true
+region_rect = Rect2(0, 0, 64, 64)
+
+[node name="Sprite2D" type="Sprite2D" parent="Sprite2D" unique_id=375140387]
+texture = ExtResource("1_xo3ru")
+region_enabled = true
+region_rect = Rect2(64, 0, 64, 64)
+
+[node name="Area2D" type="Area2D" parent="." unique_id=56362759]
+position = Vector2(0, 48)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1575286205]
+shape = SubResource("RectangleShape2D_fvtld")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1996704817]
+
+[connection signal="body_entered" from="Area2D" to="." method="land_on_ground"]
+[connection signal="body_exited" from="Area2D" to="." method="leave_ground"]

@@ -1,0 +1,191 @@
+[gd_scene format=3 uid="uid://c08rvarfmwltr"]
+
+[ext_resource type="Theme" uid="uid://dgysslopjn8xl" path="res://resource/main theme.tres" id="1_43pqu"]
+[ext_resource type="Script" uid="uid://j14j2wp1hk60" path="res://script/color_editor.gd" id="2_4l4t8"]
+[ext_resource type="Texture2D" uid="uid://fubdp5eq1mcc" path="res://texture/button.png" id="3_c0y0o"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_msuum"]
+texture = ExtResource("3_c0y0o")
+texture_margin_left = 96.0
+texture_margin_top = 96.0
+region_rect = Rect2(288, 480, 96, 96)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_blf4a"]
+load_path = "res://.godot/imported/button.png-891b349bc65df53d5dfe690bbad06c91.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_bmrsp"]
+texture = SubResource("CompressedTexture2D_blf4a")
+texture_margin_left = 96.0
+texture_margin_top = 96.0
+region_rect = Rect2(288, 480, 96, 96)
+modulate_color = Color(0.5, 0.5, 0.5, 1)
+
+[node name="Color Editor" type="Control" unique_id=514797227 node_paths=PackedStringArray("copy_color", "copy_color_edit", "col_picker", "h_modifier", "s_modifier", "v_modifier", "h_modifier_edit", "s_modifier_edit", "v_modifier_edit", "hsv_modifier_check")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_43pqu")
+script = ExtResource("2_4l4t8")
+copy_color = NodePath("PanelContainer/MarginContainer/HBoxContainer/Control/Copy_color")
+copy_color_edit = NodePath("PanelContainer/MarginContainer/HBoxContainer/Control/Copy_color/SpinBox")
+col_picker = NodePath("PanelContainer/MarginContainer/HBoxContainer/Control/ColorPicker")
+h_modifier = NodePath("PanelContainer/MarginContainer/HBoxContainer/VBoxContainer/Hue modifier")
+s_modifier = NodePath("PanelContainer/MarginContainer/HBoxContainer/VBoxContainer/Saturation modifier")
+v_modifier = NodePath("PanelContainer/MarginContainer/HBoxContainer/VBoxContainer/Value modifier")
+h_modifier_edit = NodePath("PanelContainer/MarginContainer/HBoxContainer/VBoxContainer/Hue modifier/SpinBox")
+s_modifier_edit = NodePath("PanelContainer/MarginContainer/HBoxContainer/VBoxContainer/Saturation modifier/SpinBox")
+v_modifier_edit = NodePath("PanelContainer/MarginContainer/HBoxContainer/VBoxContainer/Value modifier/SpinBox")
+hsv_modifier_check = NodePath("PanelContainer/MarginContainer/HBoxContainer/VBoxContainer/Control/CheckButton")
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=565907178]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -760.0
+offset_top = -430.0
+offset_right = 760.0
+offset_bottom = 430.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer" unique_id=1076836619]
+layout_mode = 2
+theme_override_constants/margin_left = 92
+theme_override_constants/margin_top = 0
+theme_override_constants/margin_right = 0
+theme_override_constants/margin_bottom = 0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/MarginContainer" unique_id=1811680622]
+layout_mode = 2
+theme_override_constants/separation = 192
+
+[node name="Control" type="Control" parent="PanelContainer/MarginContainer/HBoxContainer" unique_id=132357888]
+custom_minimum_size = Vector2(676, 668)
+layout_mode = 2
+
+[node name="ColorPicker" type="ColorPicker" parent="PanelContainer/MarginContainer/HBoxContainer/Control" unique_id=1235693678]
+custom_minimum_size = Vector2(676, 668)
+layout_mode = 0
+offset_right = 676.0
+offset_bottom = 668.0
+edit_alpha = false
+edit_intensity = false
+color_mode = 1
+can_add_swatches = false
+sampler_visible = false
+color_modes_visible = false
+presets_visible = false
+
+[node name="Copy_color" type="HBoxContainer" parent="PanelContainer/MarginContainer/HBoxContainer/Control" unique_id=818017692]
+visible = false
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+grow_horizontal = 2
+
+[node name="Label" type="Label" parent="PanelContainer/MarginContainer/HBoxContainer/Control/Copy_color" unique_id=1034338448]
+layout_mode = 2
+text = "Color group id : "
+
+[node name="SpinBox" type="SpinBox" parent="PanelContainer/MarginContainer/HBoxContainer/Control/Copy_color" unique_id=1754939078]
+layout_mode = 2
+min_value = 1.0
+max_value = 999.0
+value = 1.0
+rounded = true
+suffix = " "
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer/MarginContainer/HBoxContainer" unique_id=1621052702]
+layout_mode = 2
+
+[node name="Control" type="Control" parent="PanelContainer/MarginContainer/HBoxContainer/VBoxContainer" unique_id=95458876]
+custom_minimum_size = Vector2(368, 104)
+layout_mode = 2
+
+[node name="CheckButton" type="CheckButton" parent="PanelContainer/MarginContainer/HBoxContainer/VBoxContainer/Control" unique_id=442309618]
+layout_mode = 0
+offset_right = 368.0
+offset_bottom = 104.0
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_pressed_color = Color(1, 1, 1, 1)
+text = "HSV modifier"
+
+[node name="Hue modifier" type="HBoxContainer" parent="PanelContainer/MarginContainer/HBoxContainer/VBoxContainer" unique_id=600919297]
+visible = false
+layout_mode = 2
+
+[node name="Label" type="Label" parent="PanelContainer/MarginContainer/HBoxContainer/VBoxContainer/Hue modifier" unique_id=2132638181]
+layout_mode = 2
+text = "Hue modifier : "
+
+[node name="SpinBox" type="SpinBox" parent="PanelContainer/MarginContainer/HBoxContainer/VBoxContainer/Hue modifier" unique_id=1188394164]
+layout_mode = 2
+min_value = -1.0
+max_value = 1.0
+step = 0.01
+
+[node name="Saturation modifier" type="HBoxContainer" parent="PanelContainer/MarginContainer/HBoxContainer/VBoxContainer" unique_id=1896872615]
+visible = false
+layout_mode = 2
+
+[node name="Label" type="Label" parent="PanelContainer/MarginContainer/HBoxContainer/VBoxContainer/Saturation modifier" unique_id=1206879935]
+layout_mode = 2
+text = "Saturation modifier : "
+
+[node name="SpinBox" type="SpinBox" parent="PanelContainer/MarginContainer/HBoxContainer/VBoxContainer/Saturation modifier" unique_id=1006482957]
+layout_mode = 2
+min_value = -1.0
+max_value = 1.0
+step = 0.01
+
+[node name="Value modifier" type="HBoxContainer" parent="PanelContainer/MarginContainer/HBoxContainer/VBoxContainer" unique_id=145135869]
+visible = false
+layout_mode = 2
+
+[node name="Label" type="Label" parent="PanelContainer/MarginContainer/HBoxContainer/VBoxContainer/Value modifier" unique_id=1667128933]
+layout_mode = 2
+text = "value modifier : "
+
+[node name="SpinBox" type="SpinBox" parent="PanelContainer/MarginContainer/HBoxContainer/VBoxContainer/Value modifier" unique_id=953518298]
+layout_mode = 2
+min_value = -1.0
+max_value = 1.0
+step = 0.01
+
+[node name="Label" type="Label" parent="." unique_id=220427630]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_right = 0.5
+offset_top = 128.0
+grow_horizontal = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+text = "Select colors"
+horizontal_alignment = 1
+
+[node name="Close_button" type="Button" parent="." unique_id=1818351488]
+layout_mode = 1
+anchors_preset = -1
+offset_left = 256.0
+offset_top = 144.0
+offset_right = 240.0
+offset_bottom = 240.0
+theme_override_styles/normal = SubResource("StyleBoxTexture_msuum")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_bmrsp")
+theme_override_styles/hover = SubResource("StyleBoxTexture_bmrsp")
+
+[connection signal="color_changed" from="PanelContainer/MarginContainer/HBoxContainer/Control/ColorPicker" to="." method="color_changed"]
+[connection signal="value_changed" from="PanelContainer/MarginContainer/HBoxContainer/Control/Copy_color/SpinBox" to="." method="copied_color_changed"]
+[connection signal="toggled" from="PanelContainer/MarginContainer/HBoxContainer/VBoxContainer/Control/CheckButton" to="." method="hsv_modifier_toggled"]
+[connection signal="value_changed" from="PanelContainer/MarginContainer/HBoxContainer/VBoxContainer/Hue modifier/SpinBox" to="." method="hue_changed"]
+[connection signal="value_changed" from="PanelContainer/MarginContainer/HBoxContainer/VBoxContainer/Saturation modifier/SpinBox" to="." method="saturation_changed"]
+[connection signal="value_changed" from="PanelContainer/MarginContainer/HBoxContainer/VBoxContainer/Value modifier/SpinBox" to="." method="value_changed"]
+[connection signal="button_up" from="Close_button" to="." method="close_tab"]

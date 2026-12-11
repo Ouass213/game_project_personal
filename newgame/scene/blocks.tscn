@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://c0wgem2yfv0rc"]
+
+[ext_resource type="Script" uid="uid://dnptaa1stxo3" path="res://script/blocks.gd" id="1_cs3tt"]
+[ext_resource type="Texture2D" uid="uid://doa3pmsjcnrrl" path="res://texture/téléchargement.png" id="1_n22et"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2bm41"]
+size = Vector2(64, 64)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_l38wq"]
+size = Vector2(64, 64)
+
+[node name="Block" type="VisibleOnScreenEnabler2D" unique_id=1416281010]
+rect = Rect2(-42, -42, 84, 84)
+enable_node_path = NodePath("StaticBody2D")
+script = ExtResource("1_cs3tt")
+scl = Vector2(64, 64)
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=817883408]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1427128716]
+shape = SubResource("RectangleShape2D_2bm41")
+
+[node name="Sprite2D" type="Sprite2D" parent="StaticBody2D" unique_id=1224796370]
+texture = ExtResource("1_n22et")
+region_enabled = true
+region_rect = Rect2(0, 192, 64, 64)
+
+[node name="Selectbox" type="Area2D" parent="." unique_id=496508511 groups=["selectbox"]]
+priority = -25
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Selectbox" unique_id=887068678]
+shape = SubResource("RectangleShape2D_l38wq")
+
+[connection signal="screen_entered" from="." to="." method="_on_screen_entered"]
+[connection signal="area_entered" from="Selectbox" to="." method="selectbox_entered"]

@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://ccr4p5cp156et"]
+
+[ext_resource type="Shader" uid="uid://c7ac6uybwnjqi" path="res://resource/block.gdshader" id="1_5d32t"]
+[ext_resource type="Script" uid="uid://b8h0nnrx5juuf" path="res://Class/Block.gd" id="1_im0tn"]
+[ext_resource type="Script" uid="uid://dchm3gwm5rusm" path="res://resource_script/color_group.gd" id="4_e2bb5"]
+[ext_resource type="Texture2D" uid="uid://bvg0kftgrp6ae" path="res://texture/object.png" id="4_mk58r"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_e2bb5"]
+shader = ExtResource("1_5d32t")
+shader_parameter/first_color = Vector3(0, 0, 0)
+shader_parameter/second_color = Vector3(1, 1, 1)
+shader_parameter/only_green = 0.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_e2bb5"]
+size = Vector2(96, 96)
+
+[sub_resource type="Resource" id="Resource_5npld"]
+script = ExtResource("4_e2bb5")
+color = Color(0.78939414, 0.18167548, 0.18167548, 1)
+metadata/_custom_type_script = "uid://dchm3gwm5rusm"
+
+[sub_resource type="Resource" id="Resource_mk58r"]
+script = ExtResource("4_e2bb5")
+color = Color(1, 1, 1, 1)
+
+[node name="Node2D" type="Node2D" unique_id=1311022747]
+
+[node name="Block" type="VisibleOnScreenNotifier2D" parent="." unique_id=7557615]
+material = SubResource("ShaderMaterial_e2bb5")
+rect = Rect2(0, 0, 0, 0)
+script = ExtResource("1_im0tn")
+text = ExtResource("4_mk58r")
+region = Rect2(0, 0, 96, 96)
+box = SubResource("RectangleShape2D_e2bb5")
+centered = true
+current_col_group_1 = SubResource("Resource_5npld")
+current_col_group_2 = SubResource("Resource_mk58r")
+metadata/_custom_type_script = "uid://b8h0nnrx5juuf"

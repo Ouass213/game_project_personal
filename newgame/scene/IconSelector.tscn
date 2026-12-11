@@ -1,0 +1,36 @@
+[gd_scene load_steps=4 format=3 uid="uid://dd2pbbya1dxwf"]
+
+[ext_resource type="Script" uid="uid://c3oopfqs3tfxs" path="res://script/icon_selector.gd" id="1_66v3q"]
+[ext_resource type="Texture2D" uid="uid://cvaefy10lr8l1" path="res://texture/icon1.png" id="2_fkoae"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bqbny"]
+size = Vector2(64, 64)
+
+[node name="Control" type="Control" groups=["icons"]]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_66v3q")
+
+[node name="Area2D" type="TouchScreenButton" parent="."]
+position = Vector2(32, 32)
+shape = SubResource("RectangleShape2D_bqbny")
+
+[node name="Sprite2D3" type="Sprite2D" parent="Area2D"]
+texture = ExtResource("2_fkoae")
+region_enabled = true
+region_rect = Rect2(192, 0, 96, 96)
+
+[node name="Sprite2D" type="Sprite2D" parent="Area2D"]
+texture = ExtResource("2_fkoae")
+region_enabled = true
+region_rect = Rect2(0, 0, 96, 96)
+region_filter_clip_enabled = true
+
+[node name="Sprite2D2" type="Sprite2D" parent="Area2D"]
+self_modulate = Color(0.6, 0.6, 0.6, 1)
+texture = ExtResource("2_fkoae")
+region_enabled = true
+region_rect = Rect2(96, 0, 96, 96)
+region_filter_clip_enabled = true
+
+[connection signal="released" from="Area2D" to="." method="_on_icon_released"]

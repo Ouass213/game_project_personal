@@ -1,0 +1,51 @@
+[gd_scene load_steps=6 format=3 uid="uid://coviv5m4ck1mc"]
+
+[ext_resource type="Script" uid="uid://r8kwdw2mbnyx" path="res://script/menu.gd" id="1_reqd7"]
+[ext_resource type="Script" uid="uid://b867okgqr0fim" path="res://script/iconButton.gd" id="3_vc6rw"]
+[ext_resource type="Texture2D" uid="uid://cmig4pq4vtigu" path="res://texture/Buttons.png" id="3_vlud1"]
+
+[sub_resource type="Curve" id="Curve_lxw4x"]
+_data = [Vector2(0, 0), 1.16573, 2.207, 0, 0, Vector2(0.356, 0.643), 1.166, 1.166, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cwr4i"]
+size = Vector2(96, 96)
+
+[node name="Node2D" type="Node2D"]
+script = ExtResource("1_reqd7")
+tchAnim = SubResource("Curve_lxw4x")
+metadata/_edit_horizontal_guides_ = [584.0]
+metadata/_edit_vertical_guides_ = [10.0]
+
+[node name="Camera2D" type="Camera2D" parent="."]
+anchor_mode = 0
+
+[node name="Control" type="Control" parent="Camera2D"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+grow_horizontal = 2
+grow_vertical = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="Control" type="Control" parent="Camera2D/Control"]
+layout_mode = 1
+anchor_left = 0.25
+anchor_top = 0.5
+anchor_right = 0.25
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TouchScreenButton" type="TouchScreenButton" parent="Camera2D/Control/Control"]
+shape = SubResource("RectangleShape2D_cwr4i")
+script = ExtResource("3_vc6rw")
+next_scene = "res://scene/icon setup.tscn"
+
+[node name="Sprite2D" type="Sprite2D" parent="Camera2D/Control/Control/TouchScreenButton"]
+texture = ExtResource("3_vlud1")
+region_enabled = true
+region_rect = Rect2(0, 0, 128, 128)
+
+[connection signal="released" from="Camera2D/Control/Control/TouchScreenButton" to="Camera2D/Control/Control/TouchScreenButton" method="released"]

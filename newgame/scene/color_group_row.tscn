@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://buge5x0npr3ol"]
+
+[ext_resource type="Script" uid="uid://c5unfpyomb1mo" path="res://script/color_group_row.gd" id="1_67gv3"]
+
+[node name="Color_group_row" type="HBoxContainer" unique_id=596718852]
+theme_override_constants/separation = 96
+script = ExtResource("1_67gv3")

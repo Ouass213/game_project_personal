@@ -1,0 +1,92 @@
+; Engine configuration file.
+; It's best edited using the editor UI and not directly,
+; since the parameters that go here are not all obvious.
+;
+; Format:
+;   [section] ; section goes between []
+;   param=value ; assign values to parameters
+
+config_version=5
+
+[animation]
+
+compatibility/default_parent_skeleton_in_mesh_instance_3d=true
+
+[application]
+
+config/name="newgame"
+config/version="0.1"
+run/main_scene="res://scene/node_2d.tscn"
+config/features=PackedStringArray("4.7", "Mobile")
+config/icon="res://texture/icon.svg"
+
+[autoload]
+
+Global="*res://globalvar.gd"
+
+[debug]
+
+gdscript/warnings/untyped_declaration=1
+gdscript/warnings/inferred_declaration=1
+gdscript/warnings/int_as_enum_without_cast=0
+gdscript/warnings/renamed_in_godot_4_hint=false
+shapes/collision/contact_color=Color(1, 0.2, 0.101960786, 0)
+
+[display]
+
+window/size/viewport_width=1920
+window/size/viewport_height=1080
+window/size/always_on_top=true
+window/size/sharp_corners=true
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+window/handheld/orientation=4
+
+[dotnet]
+
+project/assembly_name="newgame"
+
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/SharePlugin/plugin.cfg")
+
+[global_group]
+
+selected=""
+selectbox=""
+icons=""
+choosed=""
+id_choosed=""
+in_select_area=""
+Game_object=""
+color_group="The group of all the colors "
+level=""
+
+[input]
+
+jump={
+"deadzone": 0.2,
+"events": [Object(InputEventMouseButton,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"button_mask":0,"position":Vector2(0, 0),"global_position":Vector2(0, 0),"factor":1.0,"button_index":1,"canceled":false,"pressed":false,"double_click":false,"script":null)
+]
+}
+
+[input_devices]
+
+pointing/emulate_touch_from_mouse=true
+virtual_controller/ios/enable_controller=false
+virtual_controller/ios/enable_left_thumbstick=true
+virtual_controller/ios/enable_right_thumbstick=true
+virtual_controller/ios/enable_button_a=true
+virtual_controller/ios/enable_button_b=true
+virtual_controller/ios/enable_button_x=true
+virtual_controller/ios/enable_button_y=true
+
+[physics]
+
+2d/default_gravity=3000.0
+
+[rendering]
+
+renderer/rendering_method="mobile"
+environment/defaults/default_clear_color=Color(0.01, 0.59, 1, 1)
+2d/snap/snap_2d_transforms_to_pixel=true

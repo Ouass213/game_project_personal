@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://c3gbt61cynh5s"]
+
+[ext_resource type="Script" uid="uid://hs3ep3sctfmi" path="res://script/Color.button.gd" id="1_43rb4"]
+
+[node name="Button" type="Button" unique_id=1581979212 groups=["color_group"]]
+custom_minimum_size = Vector2(273.6, 96)
+offset_right = 8.0
+offset_bottom = 8.0
+toggle_mode = true
+script = ExtResource("1_43rb4")
