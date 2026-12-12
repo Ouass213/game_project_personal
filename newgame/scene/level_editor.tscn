@@ -311,6 +311,7 @@ disabled = true
 shape = SubResource("RectangleShape2D_o2ih5")
 
 [node name="ScaleVisuals" type="ReferenceRect" parent="CanvasLayer2" unique_id=779529970]
+visible = false
 
 [node name="Line2D" type="Line2D" parent="CanvasLayer2/ScaleVisuals" unique_id=78259380]
 points = PackedVector2Array(0, 0, 48, 0)

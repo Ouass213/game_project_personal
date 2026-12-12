@@ -275,7 +275,7 @@ func scale_y_value_changed(old_value: float, new_value: float,base_vector:Vector
 	points[1]=scale_vertex_y.position+Vector2(48,48)
 	scale_line_y.points = points
 	for obj:Game_Object in tree.get_nodes_in_group(selected):
-		obj.transform = obj.transform.translated(-center_pos).rotated(-theta).scaled(Vector2(1, scale_offset)).rotated(theta).translated(center_pos)
+		obj.transform = obj.transform.translated(-center_pos).rotated(-theta).scaled(Vector2(scale_offset , 1)).rotated(theta).translated(center_pos)
 
 #endregion
 #region Other buttons
@@ -455,20 +455,39 @@ func toggle_size_button(toggled_on: bool) -> void:
 func update_scale_ui() -> void:
 	var sel_count:int =tree.get_node_count_in_group(selected)
 	if sel_count==1:
-		scale_visuals.global_position=tree.get_first_node_in_group(selected).global_position
-		scale_line_x.points = PackedVector2Array([Vector2(0,0),Vector2(48,0)])
-		scale_vertex_x.position=Vector2(0,-48)
-		scale_vertex_x.base_vector=Vector2(48,0)
-		scale_line_y.points=PackedVector2Array([Vector2(0,0),Vector2(0,48)])
-		scale_vertex_y.position=Vector2(-48,0)
-		scale_vertex_y.base_vector=Vector2(0,48)
+		var object : Game_Object  = tree.get_first_node_in_group(selected)
+		scale_visuals.global_position=object.global_position
+		var base_x :Vector2= (Vector2(48,0)*object.scale).rotated(object.rotation)
+		var base_y: Vector2= (Vector2(0,48)*object.scale).rotated(object.rotation)
+		scale_line_x.points = PackedVector2Array([Vector2(0,0),base_x])
+		scale_vertex_x.position=base_x-Vector2(48,48)
+		scale_vertex_x.base_vector=base_x
+		scale_line_y.points=PackedVector2Array([Vector2(0,0),base_y])
+		scale_vertex_y.position=base_y-Vector2(48,48)
+		scale_vertex_y.base_vector=base_y
 	elif sel_count>1:
 		var min_x:float=INF
 		var min_y:float=INF
 		var max_x:float=-INF
 		var max_y:float=-INF
+		var objects_angles : Dictionary[float,int] = {}
+		var objects_positions : Array[Vector2] = []
+		var sum : Vector2 = Vector2(0,0) 
+		var count : int =0
 		for obj:Game_Object in tree.get_nodes_in_group(selected):
 			var obj_pos:Vector2=obj.global_position
+			sum += obj_pos
+			count += 1
+			objects_positions.append(obj_pos)
+			if obj.rotation in objects_angles:
+				objects_angles[obj.rotation]+=1
+			else:
+				objects_angles[obj.rotation]=1
+		var center:Vector2=sum/count
+		var most_appearance : int = objects_angles.values().max()
+		var angle :float = objects_angles.find_key(most_appearance)
+		for pos : Vector2 in objects_positions:
+			var obj_pos : Vector2 = (pos-center).rotated(-angle)
 			if obj_pos.x>max_x:
 				max_x=obj_pos.x
 			if obj_pos.x<min_x:
@@ -477,11 +496,12 @@ func update_scale_ui() -> void:
 				max_y=obj_pos.y
 			if obj_pos.y<min_y:
 				min_y=obj_pos.y
-		var center:Vector2=Vector2(max_x+min_x,max_y+min_y)/2
+		var base_x : Vector2 =Vector2(max_x*cos(angle),max_x*sin(angle))
+		var base_y : Vector2 = Vector2(-max_y*sin(angle),max_y*cos(angle))
 		scale_visuals.global_position=center
-		scale_line_x.points = PackedVector2Array([Vector2(0,0),Vector2(max_x-center.x+48,0)])
-		scale_vertex_x.position=Vector2(max_x-center.x,-48)
-		scale_vertex_x.base_vector=Vector2(max_x-center.x+48,0)
-		scale_line_y.points=PackedVector2Array([Vector2(0,0),Vector2(0,max_y-center.y+48)])
-		scale_vertex_y.position=Vector2(-48,max_y-center.y)
-		scale_vertex_y.base_vector=Vector2(0,max_y-center.y+48)
+		scale_line_x.points = PackedVector2Array([Vector2(0,0),base_x])
+		scale_vertex_x.position=base_x-Vector2(48,48)
+		scale_vertex_x.base_vector=base_x
+		scale_line_y.points=PackedVector2Array([Vector2(0,0),base_y])
+		scale_vertex_y.position=base_y+Vector2(-48,-48)
+		scale_vertex_y.base_vector=base_y

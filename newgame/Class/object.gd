@@ -1,5 +1,6 @@
 @abstract
 extends VisibleOnScreenNotifier2D
+#the script is in res://Class/object.gd
 class_name Game_Object
 enum Shapes{
 	NORMAL_SIZE
@@ -142,6 +143,7 @@ func rotate_around(point:Vector2,angl:float)->void:
 	var offset:Vector2=position-point
 	position =point+offset.rotated(angl)
 	rotation+=angl
+	rotation = snapped(fmod(rotation,TAU),0.001)
 func get_texture(id:ObjectTextures)->Texture2D:
 	match id:
 		ObjectTextures.TEXT_1:

@@ -17,3 +17,4 @@ func _gui_input(event: InputEvent) -> void:
 			if n_nodes>0:
 				var point:Vector2=total_pos/n_nodes
 				tree.call_group(group,fun,point,angl)
+			owner.update_scale_ui()
