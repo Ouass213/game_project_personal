@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://d0xd04bypbrul"]
 
 [ext_resource type="Script" uid="uid://bkk6qlqi687eh" path="res://script/level_editor.gd" id="1_mcpey"]
-[ext_resource type="PackedScene" uid="uid://c08rvarfmwltr" path="res://scene/color_editor.tscn" id="2_x7b2m"]
+[ext_resource type="PackedScene" uid="uid://blu4ui4m1tm24" path="res://scene/color_settings.tscn" id="2_x7b2m"]
 [ext_resource type="Script" uid="uid://c2opxe85adwcl" path="res://script/level.gd" id="5_8r5fv"]
 [ext_resource type="Texture2D" uid="uid://btte347hkyrlv" path="res://texture/scale vertex.png" id="5_uc8cx"]
 [ext_resource type="Shader" uid="uid://0qcbysgvm4ah" path="res://inv_col.gdshader" id="6_p03is"]
@@ -264,7 +264,7 @@ edit_options = NodePath("CanvasLayer/Panel/VSeparator/Container/EditOptions")
 choose_option = NodePath("CanvasLayer/Panel/VSeparator/Container/choosecreate")
 canvas_layer = NodePath("CanvasLayer")
 color_panel = ExtResource("2_x7b2m")
-scale_visuals = NodePath("")
+scale_visuals = NodePath("CanvasLayer2/ScaleVisuals")
 size_button = NodePath("CanvasLayer/Panel/VSeparator/Container/EditOptions/MarginContainer/VBoxContainer/HBoxContainer2/scale")
 scale_line_x = NodePath("CanvasLayer2/ScaleVisuals/Line2D2")
 scale_line_y = NodePath("CanvasLayer2/ScaleVisuals/Line2D")
@@ -420,6 +420,7 @@ anchor_bottom = 1.0
 
 [node name="EditOptions" type="ScrollContainer" parent="CanvasLayer/Panel/VSeparator/Container" unique_id=1003150652]
 process_mode = 4
+visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0

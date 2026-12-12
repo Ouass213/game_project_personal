@@ -1,9 +1,9 @@
 extends TextureButton
-signal scale_value_changed(old:float,new:float)
+signal scale_value_changed(old:float,new:float,b_vect : Vector2)
 var base_vector:Vector2=Vector2(0,48)
 var value:float=1:
 	set(val):
-		scale_value_changed.emit(value,val)
+		scale_value_changed.emit(value,val , base_vector)
 		value=val
 @export var debug_label:Label
 var drag:bool=false

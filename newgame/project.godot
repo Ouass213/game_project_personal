@@ -26,6 +26,7 @@ Global="*res://globalvar.gd"
 
 [debug]
 
+settings/stdout/print_fps=true
 gdscript/warnings/untyped_declaration=1
 gdscript/warnings/inferred_declaration=1
 gdscript/warnings/int_as_enum_without_cast=0
@@ -36,11 +37,10 @@ shapes/collision/contact_color=Color(1, 0.2, 0.101960786, 0)
 
 window/size/viewport_width=1920
 window/size/viewport_height=1080
-window/size/always_on_top=true
 window/size/sharp_corners=true
-window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 window/handheld/orientation=4
+window/vsync/vsync_mode=0
 
 [dotnet]
 
@@ -73,6 +73,7 @@ jump={
 [input_devices]
 
 pointing/emulate_touch_from_mouse=true
+pointing/emulate_mouse_from_touch=false
 virtual_controller/ios/enable_controller=false
 virtual_controller/ios/enable_left_thumbstick=true
 virtual_controller/ios/enable_right_thumbstick=true

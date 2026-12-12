@@ -75,6 +75,8 @@ func get_camera_rect() -> Rect2:
 #endregion
 #create the grid 
 func _draw() -> void:
+	var p : Vector2 = get_global_mouse_position()
+	draw_circle(p,6.0 , Color.RED)
 	var local_clr : Color = black
 	var local_width : float = grid_line_width
 	var local_grid_size: int = grid_size
@@ -100,7 +102,7 @@ func select_object(path:String,properties:Dictionary)-> void:
 
 func _ready() -> void:
 	while true : 
-		await tree.create_timer(1).timeout
+		await tree.create_timer(0.5).timeout
 		queue_redraw()
 
 #region Input functions
@@ -225,23 +227,23 @@ func limit_zoom()->void:
 func on_pan_button_released(event:InputEvent)->void:
 	if event is InputEventScreenTouch:
 		var evt:InputEventScreenTouch= event
-		if evt.pressed:
+		if not evt.pressed:
 			set_mode(1)
 func _on_edit_button_released(event:InputEvent)->void: 
 	if event is InputEventScreenTouch:
 		var evt:InputEventScreenTouch= event
-		if evt.pressed:
+		if not evt.pressed:
 			set_mode(2)
 func _on_create_button_released(event:InputEvent)->void:
 	if event is InputEventScreenTouch:
 		var evt:InputEventScreenTouch= event
-		if evt.pressed:
+		if not evt.pressed:
 			set_mode(3)
 
 func _on_delete_button_released(event:InputEvent) -> void:
 	if event is InputEventScreenTouch:
 		var evt:InputEventScreenTouch= event
-		if evt.pressed:
+		if not evt.pressed:
 			set_mode(4)
 
 #select the objects
@@ -255,25 +257,26 @@ func handle_selection(any_node_selected:bool,multi:bool) -> void :
 			tree.get_first_node_in_group(in_selection_area).select(selected)
 			update_scale_ui()
 	select_box.hide()
-func scale_x_value_changed(old_value: float, new_value: float) -> void:
+func scale_x_value_changed(old_value: float, new_value: float, base_vector:Vector2) -> void:
 	var scale_offset:float=new_value/old_value
 	var points :PackedVector2Array = scale_line_x.points
+	var theta : float = base_vector.angle()
+	var center_pos :Vector2 =  scale_visuals.position
 	points[1]=scale_vertex_x.position+Vector2(48,48)
 	scale_line_x.points = points
 	for obj:Game_Object in tree.get_nodes_in_group(selected):
-		obj.scale.x*=scale_offset
-		var pos_offset:Vector2=obj.global_position-scale_visuals.global_position
-		obj.global_position+=pos_offset*(scale_offset-1)
+		obj.transform = obj.transform.translated(-center_pos).rotated(-theta).scaled(Vector2(scale_offset , 1)).rotated(theta).translated(center_pos)
 
-func scale_y_value_changed(old_value: float, new_value: float) -> void:
+func scale_y_value_changed(old_value: float, new_value: float,base_vector:Vector2) -> void:
 	var scale_offset:float=new_value/old_value
-	var points : PackedVector2Array = scale_line_y.points
+	var points :PackedVector2Array = scale_line_y.points
+	var theta : float = base_vector.angle()
+	var center_pos :Vector2 =  scale_visuals.position
 	points[1]=scale_vertex_y.position+Vector2(48,48)
 	scale_line_y.points = points
 	for obj:Game_Object in tree.get_nodes_in_group(selected):
-		obj.scale.y*=scale_offset
-		var pos_offset:Vector2=obj.global_position-scale_visuals.global_position
-		obj.global_position+=pos_offset*(scale_offset-1)
+		obj.transform = obj.transform.translated(-center_pos).rotated(-theta).scaled(Vector2(1, scale_offset)).rotated(theta).translated(center_pos)
+
 #endregion
 #region Other buttons
 
