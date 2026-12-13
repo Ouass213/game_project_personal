@@ -7,8 +7,8 @@
 [ext_resource type="Shader" uid="uid://0qcbysgvm4ah" path="res://inv_col.gdshader" id="6_p03is"]
 [ext_resource type="Script" uid="uid://bnfn46jh5h0wv" path="res://script/scale_vertex.gd" id="6_x7b2m"]
 [ext_resource type="Script" uid="uid://eg3k1c1ixrxt" path="res://script/move.gd" id="8_gpaty"]
-[ext_resource type="Texture2D" uid="uid://dnh35b8bg6mr1" path="res://texture/UI.png" id="9_7oeic"]
 [ext_resource type="Texture2D" uid="uid://fubdp5eq1mcc" path="res://texture/button.png" id="10_00iiy"]
+[ext_resource type="Texture2D" uid="uid://doa3pmsjcnrrl" path="res://texture/téléchargement.png" id="10_x7b2m"]
 [ext_resource type="Script" uid="uid://c8tm8qpch7cac" path="res://script/rotate.gd" id="11_8u30k"]
 [ext_resource type="Script" uid="uid://dchm3gwm5rusm" path="res://resource_script/color_group.gd" id="11_gpaty"]
 [ext_resource type="Shader" uid="uid://c7ac6uybwnjqi" path="res://resource/block.gdshader" id="11_k2de1"]
@@ -120,8 +120,19 @@ texture = ExtResource("10_00iiy")
 region_rect = Rect2(0, 0, 96, 96)
 modulate_color = Color(0.5, 0.5, 0.5, 1)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_dih5y"]
-size = Vector2(64, 32)
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_1h1hq"]
+content_margin_left = 37.0
+content_margin_top = 7.0
+content_margin_right = 36.0
+content_margin_bottom = 2.0
+texture = ExtResource("10_00iiy")
+region_rect = Rect2(0, 0, 96, 32)
+modulate_color = Color(0.5, 0.5, 0.5, 1)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tn3h4"]
+atlas = ExtResource("10_x7b2m")
+region = Rect2(0, 192, 64, 64)
+filter_clip = true
 
 [sub_resource type="Resource" id="Resource_ijnv6"]
 script = ExtResource("11_gpaty")
@@ -261,7 +272,7 @@ pan_button = NodePath("CanvasLayer/Panel/VSeparator/VSplitContainer/HBoxContaine
 multi_select_button = NodePath("CanvasLayer/Panel/VSeparator/VBoxContainer/Control/Button")
 debug_label = NodePath("CanvasLayer/Panel2/MarginContainer/HBoxContainer/Label")
 edit_options = NodePath("CanvasLayer/Panel/VSeparator/Container/EditOptions")
-choose_option = NodePath("CanvasLayer/Panel/VSeparator/Container/choosecreate")
+choose_option = NodePath("")
 canvas_layer = NodePath("CanvasLayer")
 color_panel = ExtResource("2_x7b2m")
 scale_visuals = NodePath("CanvasLayer2/ScaleVisuals")
@@ -767,34 +778,25 @@ centered = false
 region_enabled = true
 region_rect = Rect2(672, 192, 96, 96)
 
-[node name="choosecreate" type="VSplitContainer" parent="CanvasLayer/Panel/VSeparator/Container" unique_id=1296128838]
+[node name="choosecreate" type="TabContainer" parent="CanvasLayer/Panel/VSeparator/Container" unique_id=1571997273]
 process_mode = 4
-visible = false
 layout_mode = 1
 anchors_preset = -1
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_top = -64.0
+offset_top = -32.0
 grow_horizontal = 2
 grow_vertical = 2
-split_offsets = PackedInt32Array(64)
-dragger_visibility = 2
-split_offset = 64
-
-[node name="typetab" type="HBoxContainer" parent="CanvasLayer/Panel/VSeparator/Container/choosecreate" unique_id=361833396]
-layout_mode = 2
-
-[node name="Control" type="Control" parent="CanvasLayer/Panel/VSeparator/Container/choosecreate/typetab" unique_id=499148435]
-custom_minimum_size = Vector2(128, 64)
-layout_mode = 2
-
-[node name="TouchScreenButton" type="TouchScreenButton" parent="CanvasLayer/Panel/VSeparator/Container/choosecreate/typetab/Control" unique_id=1548037647]
-scale = Vector2(2, 2)
-texture_normal = ExtResource("9_7oeic")
-shape = SubResource("RectangleShape2D_dih5y")
+theme_override_constants/icon_max_width = 23
+theme_override_styles/tab_selected = SubResource("StyleBoxTexture_1h1hq")
+accessibility_region = true
+current_tab = 0
+tab_0/icon = SubResource("AtlasTexture_tn3h4")
 
 [node name="tabchoose" type="Control" parent="CanvasLayer/Panel/VSeparator/Container/choosecreate" unique_id=1751388777]
 layout_mode = 2
+metadata/_tab_index = 0
+metadata/_tab_name = ""
 
 [node name="ScrollContainer" type="ScrollContainer" parent="CanvasLayer/Panel/VSeparator/Container/choosecreate/tabchoose" unique_id=2027395088]
 layout_mode = 1
@@ -803,6 +805,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+scroll_horizontal = 100
 
 [node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/Panel/VSeparator/Container/choosecreate/tabchoose/ScrollContainer" unique_id=723852305]
 custom_minimum_size = Vector2(960, 270)
