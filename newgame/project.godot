@@ -23,6 +23,7 @@ config/icon="res://texture/icon.svg"
 [autoload]
 
 Global="*res://globalvar.gd"
+ErrorLogger="*uid://ds460a85fij60"
 
 [debug]
 
@@ -31,7 +32,11 @@ gdscript/warnings/untyped_declaration=1
 gdscript/warnings/inferred_declaration=1
 gdscript/warnings/int_as_enum_without_cast=0
 gdscript/warnings/renamed_in_godot_4_hint=false
+shapes/navigation/2d/geometry_edge_color=Color(1, 0, 0, 1)
+shapes/navigation/2d/geometry_face_color=Color(1, 0, 0, 0.4)
+shapes/collision/shape_color=Color(0, 0.5950001, 0.7, 0)
 shapes/collision/contact_color=Color(1, 0.2, 0.101960786, 0)
+shapes/paths/geometry_color=Color(1, 0, 0, 0.4)
 
 [display]
 

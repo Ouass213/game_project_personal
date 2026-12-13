@@ -7,7 +7,7 @@ var player:PackedScene=load("res://scene/player.tscn")
 # Called when the node enters the scene tree for the first time.
 func game_object_ready() -> void:
 	rect=Rect2(-64,-64,128,128)
-	selection_shape=Shapes.NORMAL_SIZE
+	selection_shape=Shapes.ONEBYONEBLOCK
 	sprite.centered=true
 	sprite.texture=text
 	sprite.region_enabled=true

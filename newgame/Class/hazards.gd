@@ -4,6 +4,7 @@ class_name Hazards
 #region Editable properties
 var text_id:ObjectTextures=ObjectTextures.TEXT_1
 var texture:Texture2D
+var shape_pos : Vector2 = Vector2.ZERO
 @export var region:Rect2
 @export var box :Variant
 @export var centered :bool
@@ -36,12 +37,12 @@ func game_object_ready() -> void:
 		shape.polygon=box
 	death_box.collision_mask = 0
 	death_box.collision_layer = 2
-	death_box.add_child(shape)
 	death_box.add_child(sprite)
+	death_box.add_child(shape)
 	add_child(death_box)
 
 func get_save_data() -> Dictionary[String ,Variant]:
-	return {"type":"Block",
+	return {"type":"Hazards",
 	"col_1_int":col_1_int,
 	"col_2_int":col_2_int,
 	"text_id":{"var_type":"ObjectTexture","id":text_id},
@@ -53,4 +54,6 @@ func get_save_data() -> Dictionary[String ,Variant]:
 	"rotation":rotation,
 	"scale":{"var_type":"Vector2" ,"x":scale.x,"y":scale.y},
 	"is_polygon":is_polygon,
-	"selection_shape":{"var_type":"Shape", "id":selection_shape}}
+	"selection_shape":{"var_type":"Shape", "id":selection_shape},
+	"shape_pos" : {"var_type": "Vector2" , "x":shape_pos.x , "y": shape_pos.y}
+}

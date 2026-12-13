@@ -5,6 +5,7 @@ class_name Block
 #region Editable properties
 var text_id:ObjectTextures=ObjectTextures.TEXT_1
 var texture:Texture2D
+var shape_pos : Vector2 =Vector2.ZERO
 @export var region:Rect2
 @export var box :Variant
 @export var centered :bool
@@ -27,6 +28,7 @@ func game_object_ready() -> void:
 		shape =CollisionShape2D.new()
 	else:
 		shape =CollisionPolygon2D.new()
+	shape.position = shape_pos
 	sprite.centered=centered
 	sprite.region_enabled=true if region else false
 	sprite.region_rect=region
@@ -53,4 +55,6 @@ func get_save_data() -> Dictionary[String ,Variant]:
 	"rotation":rotation,
 	"scale":{"var_type":"Vector2" ,"x":scale.x,"y":scale.y},
 	"is_polygon":is_polygon,
-	"selection_shape":{"var_type":"Shape", "id":selection_shape}}
+	"selection_shape":{"var_type":"Shape", "id":selection_shape},
+	"shape_pos" : {"var_type": "Vector2" , "x":shape_pos.x , "y": shape_pos.y}
+	}

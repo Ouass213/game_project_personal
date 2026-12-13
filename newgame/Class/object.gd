@@ -3,7 +3,8 @@ extends VisibleOnScreenNotifier2D
 #the script is in res://Class/object.gd
 class_name Game_Object
 enum Shapes{
-	NORMAL_SIZE
+	ONEBYONEBLOCK,
+	ONEBYONESPIKE
 }
 enum ObjectTextures{
 	TEXT_1
@@ -152,9 +153,13 @@ func get_texture(id:ObjectTextures)->Texture2D:
 			return null
 func get_shape(id:Shapes)->Shape2D:
 	match id:
-		Shapes.NORMAL_SIZE:
+		Shapes.ONEBYONEBLOCK:
 			var shp:RectangleShape2D=RectangleShape2D.new()
 			shp.size=Vector2(96,96)
+			return shp
+		Shapes.ONEBYONESPIKE:
+			var shp : RectangleShape2D = RectangleShape2D.new()
+			shp.size = Vector2(20,40)
 			return shp
 		_:
 			return null

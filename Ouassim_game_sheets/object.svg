@@ -6,7 +6,7 @@
    version="1.1"
    id="svg12"
    sodipodi:docname="object.svg"
-   inkscape:version="1.3.2 (091e20e, 2023-11-25, custom)"
+   inkscape:version="1.4.2 (f4327f4, 2025-05-13)"
    inkscape:export-filename="object.png"
    inkscape:export-xdpi="96"
    inkscape:export-ydpi="96"
@@ -17,23 +17,67 @@
    xmlns:svg="http://www.w3.org/2000/svg">
   <defs
      id="defs12">
+    <inkscape:path-effect
+       effect="offset"
+       id="path-effect26"
+       is_visible="true"
+       lpeversion="1.3"
+       linejoin_type="miter"
+       unit="px"
+       offset="-3"
+       miter_limit="4"
+       attempt_force_join="false"
+       update_on_knot_move="true" />
     <linearGradient
-       id="linearGradient20"
+       id="linearGradient22"
        inkscape:collect="always">
       <stop
          style="stop-color:#00ff00;stop-opacity:1;"
          offset="0"
-         id="stop19" />
+         id="stop22" />
       <stop
-         style="stop-color:#00ff00;stop-opacity:1;"
+         style="stop-color:#00ff00;stop-opacity:0;"
          offset="1"
-         id="stop20" />
+         id="stop23" />
     </linearGradient>
+    <inkscape:path-effect
+       effect="offset"
+       id="path-effect21"
+       is_visible="true"
+       lpeversion="1.3"
+       linejoin_type="miter"
+       unit="px"
+       offset="-3"
+       miter_limit="4"
+       attempt_force_join="false"
+       update_on_knot_move="true" />
+    <inkscape:path-effect
+       effect="offset"
+       id="path-effect16"
+       is_visible="true"
+       lpeversion="1.3"
+       linejoin_type="miter"
+       unit="px"
+       offset="-3"
+       miter_limit="4"
+       attempt_force_join="false"
+       update_on_knot_move="true" />
+    <inkscape:path-effect
+       effect="offset"
+       id="path-effect2"
+       is_visible="true"
+       lpeversion="1.3"
+       linejoin_type="miter"
+       unit="px"
+       offset="-3"
+       miter_limit="4"
+       attempt_force_join="false"
+       update_on_knot_move="true" />
     <inkscape:path-effect
        effect="offset"
        id="path-effect19"
        is_visible="true"
-       lpeversion="1.2"
+       lpeversion="1.3"
        linejoin_type="miter"
        unit="px"
        offset="-3"
@@ -62,23 +106,11 @@
        miter_limit="4"
        attempt_force_join="false"
        update_on_knot_move="true" />
-    <linearGradient
-       id="linearGradient11"
-       inkscape:collect="always">
-      <stop
-         style="stop-color:#ff0000;stop-opacity:1;"
-         offset="0"
-         id="stop11" />
-      <stop
-         style="stop-color:#ff0000;stop-opacity:0;"
-         offset="1"
-         id="stop12" />
-    </linearGradient>
     <inkscape:path-effect
        effect="offset"
        id="path-effect11"
        is_visible="true"
-       lpeversion="1.2"
+       lpeversion="1.3"
        linejoin_type="miter"
        unit="px"
        offset="-3"
@@ -87,24 +119,22 @@
        update_on_knot_move="true" />
     <linearGradient
        inkscape:collect="always"
-       xlink:href="#linearGradient11"
-       id="linearGradient12"
+       xlink:href="#linearGradient22"
+       id="linearGradient23"
        x1="144"
-       y1="390.70898"
+       y1="390.72852"
        x2="144"
-       y2="477"
-       gradientUnits="userSpaceOnUse"
-       spreadMethod="pad" />
+       y2="476.99023"
+       gradientUnits="userSpaceOnUse" />
     <linearGradient
        inkscape:collect="always"
-       xlink:href="#linearGradient20"
-       id="linearGradient19"
+       xlink:href="#linearGradient22"
+       id="linearGradient26"
        gradientUnits="userSpaceOnUse"
        x1="144"
-       y1="390.70898"
+       y1="390.72852"
        x2="144"
-       y2="477"
-       spreadMethod="pad" />
+       y2="476.99023" />
   </defs>
   <sodipodi:namedview
      id="namedview12"
@@ -115,13 +145,13 @@
      inkscape:pageopacity="0.0"
      inkscape:pagecheckerboard="0"
      inkscape:deskcolor="#d1d1d1"
-     inkscape:zoom="1.8743698"
-     inkscape:cx="164.3219"
-     inkscape:cy="449.48441"
-     inkscape:window-width="1600"
-     inkscape:window-height="825"
-     inkscape:window-x="-9"
-     inkscape:window-y="-9"
+     inkscape:zoom="2.2604167"
+     inkscape:cx="240.88479"
+     inkscape:cy="525.34562"
+     inkscape:window-width="1920"
+     inkscape:window-height="974"
+     inkscape:window-x="-11"
+     inkscape:window-y="-11"
      inkscape:window-maximized="1"
      inkscape:current-layer="svg12"
      showguides="true">
@@ -221,20 +251,39 @@
      style="fill-rule:evenodd;fill:#ffffff;fill-opacity:1"
      id="path13" />
   <path
-     style="fill:url(#linearGradient12);fill-rule:evenodd;stroke:none;stroke-width:6;stroke-linecap:round;stroke-linejoin:miter;stroke-miterlimit:2.3;paint-order:stroke fill markers;stroke-opacity:1"
-     d="M 144,390.70898 187.14453,477 H 100.85547 Z"
-     id="path11"
-     inkscape:original-d="M 96,480 144,384 192,480 Z"
-     inkscape:path-effect="#path-effect11" />
-  <path
-     d="M 144,384 96,480 H 192 Z M 144,390.70898 187.14453,477 H 100.85547 Z"
-     style="fill:#00ff00;fill-rule:evenodd;stroke:none;stroke-width:6;stroke-linecap:round;stroke-miterlimit:2.3;paint-order:stroke fill markers;fill-opacity:1"
+     d="m 144,384 -48,96 h 96 z m 0,6.70898 L 187.14453,477 h -86.28906 z"
+     style="fill:#ff0000;fill-opacity:1;fill-rule:evenodd;stroke:none;stroke-width:6;stroke-linecap:round;stroke-miterlimit:2.3;paint-order:stroke fill markers"
      id="path17" />
   <path
-     style="fill:url(#linearGradient19);fill-rule:evenodd;stroke:none;stroke-width:6;stroke-linecap:round;stroke-linejoin:miter;stroke-miterlimit:2.3;stroke-opacity:1;paint-order:stroke fill markers"
-     d="M 144,390.70898 187.14453,477 H 100.85547 Z"
+     style="fill:#ff0000;fill-rule:evenodd;stroke:none;stroke-width:6;stroke-linecap:round;stroke-linejoin:miter;stroke-miterlimit:2.3;stroke-opacity:1;paint-order:stroke fill markers;fill-opacity:1"
+     d="m 144,390.72852 -43.13086,86.26171 h 86.26172 z"
      id="path18"
      inkscape:original-d="M 96,480 144,384 192,480 Z"
      inkscape:path-effect="#path-effect19"
      transform="translate(95.999531)" />
+  <path
+     style="fill:#ff0000;fill-rule:evenodd;stroke:none;stroke-width:6;stroke-linecap:round;stroke-linejoin:miter;stroke-miterlimit:2.3;stroke-opacity:1;paint-order:stroke fill markers;fill-opacity:1"
+     d="m 144,390.72852 -43.13086,86.26171 h 86.26172 z"
+     id="path1"
+     inkscape:original-d="m 96,480 48,-96 48,96 z"
+     inkscape:path-effect="#path-effect2"
+     transform="translate(191.99986)" />
+  <path
+     style="fill:url(#linearGradient23);fill-rule:evenodd;stroke:none;stroke-width:6;stroke-linecap:round;stroke-linejoin:miter;stroke-miterlimit:2.3;stroke-opacity:1;paint-order:stroke fill markers;fill-opacity:1"
+     d="m 144,390.72852 -43.13086,86.26171 h 86.26172 z"
+     id="path16"
+     inkscape:original-d="m 96,480 48,-96 48,96 z"
+     inkscape:path-effect="#path-effect21"
+     transform="translate(192)" />
+  <path
+     d="m 336,384 -48,96 h 96 z m 0,6.70898 L 379.14453,477 h -86.28906 z"
+     style="fill:#ff0000;fill-opacity:1;fill-rule:evenodd;stroke:none;stroke-width:6;stroke-linecap:round;stroke-miterlimit:2.3;paint-order:stroke fill markers"
+     id="path19" />
+  <path
+     style="fill:url(#linearGradient26);fill-opacity:1;fill-rule:evenodd;stroke:none;stroke-width:6;stroke-linecap:round;stroke-linejoin:miter;stroke-miterlimit:2.3;stroke-opacity:1;paint-order:stroke fill markers"
+     d="m 144,390.72852 -43.13086,86.26171 h 86.26172 z"
+     id="path25"
+     inkscape:original-d="m 96,480 48,-96 48,96 z"
+     inkscape:path-effect="#path-effect26"
+     transform="translate(-1.40625e-4)" />
 </svg>

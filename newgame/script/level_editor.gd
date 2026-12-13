@@ -20,7 +20,7 @@ extends Node2D
 @export var multi_select_button :Button
 @export var debug_label :Label
 @export var edit_options : ScrollContainer
-@export var choose_option : VSplitContainer
+@export var choose_option : TabContainer
 @export var canvas_layer:CanvasLayer
 @export var color_panel: PackedScene
 @export var scale_visuals:ReferenceRect
@@ -101,6 +101,7 @@ func select_object(path:String,properties:Dictionary)-> void:
 	selected_class=path
 
 func _ready() -> void:
+	pass
 	while true : 
 		await tree.create_timer(0.5).timeout
 		queue_redraw()

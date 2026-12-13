@@ -8,7 +8,7 @@
 [ext_resource type="Script" uid="uid://bnfn46jh5h0wv" path="res://script/scale_vertex.gd" id="6_x7b2m"]
 [ext_resource type="Script" uid="uid://eg3k1c1ixrxt" path="res://script/move.gd" id="8_gpaty"]
 [ext_resource type="Texture2D" uid="uid://fubdp5eq1mcc" path="res://texture/button.png" id="10_00iiy"]
-[ext_resource type="Texture2D" uid="uid://doa3pmsjcnrrl" path="res://texture/téléchargement.png" id="10_x7b2m"]
+[ext_resource type="Texture2D" uid="uid://ci3fg7qbxm7rk" path="res://texture/object_tab_icon.png" id="10_x7b2m"]
 [ext_resource type="Script" uid="uid://c8tm8qpch7cac" path="res://script/rotate.gd" id="11_8u30k"]
 [ext_resource type="Script" uid="uid://dchm3gwm5rusm" path="res://resource_script/color_group.gd" id="11_gpaty"]
 [ext_resource type="Shader" uid="uid://c7ac6uybwnjqi" path="res://resource/block.gdshader" id="11_k2de1"]
@@ -120,19 +120,40 @@ texture = ExtResource("10_00iiy")
 region_rect = Rect2(0, 0, 96, 96)
 modulate_color = Color(0.5, 0.5, 0.5, 1)
 
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_tn3h4"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_1gqyj"]
+content_margin_left = 37.0
+content_margin_top = 6.0
+content_margin_right = 36.0
+content_margin_bottom = 3.0
+texture = ExtResource("10_00iiy")
+region_rect = Rect2(0, 0, 96, 32)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_2l8ok"]
+content_margin_left = 37.0
+content_margin_top = 6.0
+content_margin_right = 36.0
+content_margin_bottom = 3.0
+texture = ExtResource("10_00iiy")
+region_rect = Rect2(0, 0, 96, 32)
+
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_1h1hq"]
 content_margin_left = 37.0
-content_margin_top = 7.0
+content_margin_top = 6.0
 content_margin_right = 36.0
-content_margin_bottom = 2.0
+content_margin_bottom = 3.0
 texture = ExtResource("10_00iiy")
 region_rect = Rect2(0, 0, 96, 32)
 modulate_color = Color(0.5, 0.5, 0.5, 1)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_tn3h4"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_iqeyh"]
 atlas = ExtResource("10_x7b2m")
-region = Rect2(0, 192, 64, 64)
-filter_clip = true
+region = Rect2(0, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_boun5"]
+atlas = ExtResource("10_x7b2m")
+region = Rect2(96, 0, 96, 96)
 
 [sub_resource type="Resource" id="Resource_ijnv6"]
 script = ExtResource("11_gpaty")
@@ -272,7 +293,7 @@ pan_button = NodePath("CanvasLayer/Panel/VSeparator/VSplitContainer/HBoxContaine
 multi_select_button = NodePath("CanvasLayer/Panel/VSeparator/VBoxContainer/Control/Button")
 debug_label = NodePath("CanvasLayer/Panel2/MarginContainer/HBoxContainer/Label")
 edit_options = NodePath("CanvasLayer/Panel/VSeparator/Container/EditOptions")
-choose_option = NodePath("")
+choose_option = NodePath("CanvasLayer/Panel/VSeparator/Container/choosecreate")
 canvas_layer = NodePath("CanvasLayer")
 color_panel = ExtResource("2_x7b2m")
 scale_visuals = NodePath("CanvasLayer2/ScaleVisuals")
@@ -315,11 +336,13 @@ metadata/_edit_use_anchors_ = true
 process_mode = 3
 shape = SubResource("RectangleShape2D_o2ih5")
 disabled = true
+debug_color = Color(0, 0.6, 0.7, 0.42)
 
 [node name="verifyarea" type="Area2D" parent="CanvasLayer2/ColorRect/Control" unique_id=927404219]
 
 [node name="VerifyShape" type="CollisionShape2D" parent="CanvasLayer2/ColorRect/Control/verifyarea" unique_id=1172144857]
 shape = SubResource("RectangleShape2D_o2ih5")
+debug_color = Color(0, 0.6, 0.7, 0.42)
 
 [node name="ScaleVisuals" type="ReferenceRect" parent="CanvasLayer2" unique_id=779529970]
 visible = false
@@ -360,6 +383,7 @@ process_mode = 4
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="deletebox" unique_id=356509596]
 shape = SubResource("RectangleShape2D_ynwkq")
+debug_color = Color(0, 0.6, 0.7, 0.42)
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1623680221]
 layer = 52
@@ -787,43 +811,48 @@ anchor_bottom = 1.0
 offset_top = -32.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_constants/tab_separation = 8
 theme_override_constants/icon_max_width = 23
+theme_override_styles/panel = SubResource("StyleBoxEmpty_tn3h4")
+theme_override_styles/tab_unselected = SubResource("StyleBoxTexture_1gqyj")
+theme_override_styles/tab_hovered = SubResource("StyleBoxTexture_2l8ok")
 theme_override_styles/tab_selected = SubResource("StyleBoxTexture_1h1hq")
 accessibility_region = true
-current_tab = 0
-tab_0/icon = SubResource("AtlasTexture_tn3h4")
+current_tab = 1
+tab_0/icon = SubResource("AtlasTexture_iqeyh")
+tab_1/icon = SubResource("AtlasTexture_boun5")
 
-[node name="tabchoose" type="Control" parent="CanvasLayer/Panel/VSeparator/Container/choosecreate" unique_id=1751388777]
+[node name="Blocks" type="Control" parent="CanvasLayer/Panel/VSeparator/Container/choosecreate" unique_id=1751388777]
+visible = false
 layout_mode = 2
 metadata/_tab_index = 0
 metadata/_tab_name = ""
 
-[node name="ScrollContainer" type="ScrollContainer" parent="CanvasLayer/Panel/VSeparator/Container/choosecreate/tabchoose" unique_id=2027395088]
+[node name="ScrollContainer" type="ScrollContainer" parent="CanvasLayer/Panel/VSeparator/Container/choosecreate/Blocks" unique_id=2027395088]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-scroll_horizontal = 100
 
-[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/Panel/VSeparator/Container/choosecreate/tabchoose/ScrollContainer" unique_id=723852305]
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/Panel/VSeparator/Container/choosecreate/Blocks/ScrollContainer" unique_id=723852305]
 custom_minimum_size = Vector2(960, 270)
 layout_mode = 2
 theme_override_constants/margin_left = 84
 theme_override_constants/margin_top = 26
 theme_override_constants/margin_right = 84
 
-[node name="Vbcontainer" type="VBoxContainer" parent="CanvasLayer/Panel/VSeparator/Container/choosecreate/tabchoose/ScrollContainer/MarginContainer" unique_id=1805551236]
+[node name="Vbcontainer" type="VBoxContainer" parent="CanvasLayer/Panel/VSeparator/Container/choosecreate/Blocks/ScrollContainer/MarginContainer" unique_id=1805551236]
 layout_mode = 2
 theme_override_constants/separation = 20
 alignment = 1
 
-[node name="hbcon" type="HBoxContainer" parent="CanvasLayer/Panel/VSeparator/Container/choosecreate/tabchoose/ScrollContainer/MarginContainer/Vbcontainer" unique_id=1938175146]
+[node name="hbcon" type="HBoxContainer" parent="CanvasLayer/Panel/VSeparator/Container/choosecreate/Blocks/ScrollContainer/MarginContainer/Vbcontainer" unique_id=1938175146]
 layout_mode = 2
 theme_override_constants/separation = 20
 
-[node name="selblock" type="Control" parent="CanvasLayer/Panel/VSeparator/Container/choosecreate/tabchoose/ScrollContainer/MarginContainer/Vbcontainer/hbcon" unique_id=642600010]
+[node name="selblock" type="Control" parent="CanvasLayer/Panel/VSeparator/Container/choosecreate/Blocks/ScrollContainer/MarginContainer/Vbcontainer/hbcon" unique_id=642600010]
 custom_minimum_size = Vector2(96, 96)
 layout_mode = 2
 script = ExtResource("13_gpaty")
@@ -838,13 +867,13 @@ properties = {
 "zone": Rect2(-64, -64, 128, 128)
 }
 
-[node name="Sprite2D" type="Sprite2D" parent="CanvasLayer/Panel/VSeparator/Container/choosecreate/tabchoose/ScrollContainer/MarginContainer/Vbcontainer/hbcon/selblock" unique_id=1864524065]
+[node name="Sprite2D" type="Sprite2D" parent="CanvasLayer/Panel/VSeparator/Container/choosecreate/Blocks/ScrollContainer/MarginContainer/Vbcontainer/hbcon/selblock" unique_id=1864524065]
 texture = ExtResource("10_00iiy")
 centered = false
 region_enabled = true
 region_rect = Rect2(0, 0, 96, 96)
 
-[node name="Sprite2D" type="Sprite2D" parent="CanvasLayer/Panel/VSeparator/Container/choosecreate/tabchoose/ScrollContainer/MarginContainer/Vbcontainer/hbcon/selblock/Sprite2D" unique_id=385752069]
+[node name="Sprite2D" type="Sprite2D" parent="CanvasLayer/Panel/VSeparator/Container/choosecreate/Blocks/ScrollContainer/MarginContainer/Vbcontainer/hbcon/selblock/Sprite2D" unique_id=385752069]
 material = SubResource("ShaderMaterial_8u30k")
 scale = Vector2(0.75, 0.75)
 texture = ExtResource("14_ijnv6")
@@ -853,7 +882,7 @@ offset = Vector2(16, 16)
 region_enabled = true
 region_rect = Rect2(0, 0, 96, 96)
 
-[node name="selblock2" type="Control" parent="CanvasLayer/Panel/VSeparator/Container/choosecreate/tabchoose/ScrollContainer/MarginContainer/Vbcontainer/hbcon" unique_id=980694948]
+[node name="selblock2" type="Control" parent="CanvasLayer/Panel/VSeparator/Container/choosecreate/Blocks/ScrollContainer/MarginContainer/Vbcontainer/hbcon" unique_id=980694948]
 custom_minimum_size = Vector2(96, 96)
 layout_mode = 2
 script = ExtResource("13_gpaty")
@@ -868,13 +897,13 @@ properties = {
 "zone": Rect2(-64, -64, 128, 128)
 }
 
-[node name="Sprite2D" type="Sprite2D" parent="CanvasLayer/Panel/VSeparator/Container/choosecreate/tabchoose/ScrollContainer/MarginContainer/Vbcontainer/hbcon/selblock2" unique_id=1439028258]
+[node name="Sprite2D" type="Sprite2D" parent="CanvasLayer/Panel/VSeparator/Container/choosecreate/Blocks/ScrollContainer/MarginContainer/Vbcontainer/hbcon/selblock2" unique_id=1439028258]
 texture = ExtResource("10_00iiy")
 centered = false
 region_enabled = true
 region_rect = Rect2(0, 0, 96, 96)
 
-[node name="Sprite2D" type="Sprite2D" parent="CanvasLayer/Panel/VSeparator/Container/choosecreate/tabchoose/ScrollContainer/MarginContainer/Vbcontainer/hbcon/selblock2/Sprite2D" unique_id=25358129]
+[node name="Sprite2D" type="Sprite2D" parent="CanvasLayer/Panel/VSeparator/Container/choosecreate/Blocks/ScrollContainer/MarginContainer/Vbcontainer/hbcon/selblock2/Sprite2D" unique_id=25358129]
 material = SubResource("ShaderMaterial_8u30k")
 scale = Vector2(0.75, 0.75)
 texture = ExtResource("14_ijnv6")
@@ -883,7 +912,7 @@ offset = Vector2(16, 16)
 region_enabled = true
 region_rect = Rect2(0, 192, 96, 96)
 
-[node name="selblock3" type="Control" parent="CanvasLayer/Panel/VSeparator/Container/choosecreate/tabchoose/ScrollContainer/MarginContainer/Vbcontainer/hbcon" unique_id=41066901]
+[node name="selblock3" type="Control" parent="CanvasLayer/Panel/VSeparator/Container/choosecreate/Blocks/ScrollContainer/MarginContainer/Vbcontainer/hbcon" unique_id=41066901]
 custom_minimum_size = Vector2(96, 96)
 layout_mode = 2
 script = ExtResource("13_gpaty")
@@ -898,13 +927,13 @@ properties = {
 "zone": Rect2(-64, -64, 128, 128)
 }
 
-[node name="Sprite2D" type="Sprite2D" parent="CanvasLayer/Panel/VSeparator/Container/choosecreate/tabchoose/ScrollContainer/MarginContainer/Vbcontainer/hbcon/selblock3" unique_id=692980760]
+[node name="Sprite2D" type="Sprite2D" parent="CanvasLayer/Panel/VSeparator/Container/choosecreate/Blocks/ScrollContainer/MarginContainer/Vbcontainer/hbcon/selblock3" unique_id=692980760]
 texture = ExtResource("10_00iiy")
 centered = false
 region_enabled = true
 region_rect = Rect2(0, 0, 96, 96)
 
-[node name="Sprite2D" type="Sprite2D" parent="CanvasLayer/Panel/VSeparator/Container/choosecreate/tabchoose/ScrollContainer/MarginContainer/Vbcontainer/hbcon/selblock3/Sprite2D" unique_id=1165598768]
+[node name="Sprite2D" type="Sprite2D" parent="CanvasLayer/Panel/VSeparator/Container/choosecreate/Blocks/ScrollContainer/MarginContainer/Vbcontainer/hbcon/selblock3/Sprite2D" unique_id=1165598768]
 material = SubResource("ShaderMaterial_8u30k")
 scale = Vector2(0.75, 0.75)
 texture = ExtResource("14_ijnv6")
@@ -913,7 +942,7 @@ offset = Vector2(16, 16)
 region_enabled = true
 region_rect = Rect2(192, 288, 96, 96)
 
-[node name="selblock4" type="Control" parent="CanvasLayer/Panel/VSeparator/Container/choosecreate/tabchoose/ScrollContainer/MarginContainer/Vbcontainer/hbcon" unique_id=1796355658]
+[node name="selblock4" type="Control" parent="CanvasLayer/Panel/VSeparator/Container/choosecreate/Blocks/ScrollContainer/MarginContainer/Vbcontainer/hbcon" unique_id=1796355658]
 custom_minimum_size = Vector2(96, 96)
 layout_mode = 2
 script = ExtResource("13_gpaty")
@@ -928,13 +957,13 @@ properties = {
 "zone": Rect2(-64, -64, 128, 128)
 }
 
-[node name="Sprite2D" type="Sprite2D" parent="CanvasLayer/Panel/VSeparator/Container/choosecreate/tabchoose/ScrollContainer/MarginContainer/Vbcontainer/hbcon/selblock4" unique_id=141850681]
+[node name="Sprite2D" type="Sprite2D" parent="CanvasLayer/Panel/VSeparator/Container/choosecreate/Blocks/ScrollContainer/MarginContainer/Vbcontainer/hbcon/selblock4" unique_id=141850681]
 texture = ExtResource("10_00iiy")
 centered = false
 region_enabled = true
 region_rect = Rect2(0, 0, 96, 96)
 
-[node name="Sprite2D" type="Sprite2D" parent="CanvasLayer/Panel/VSeparator/Container/choosecreate/tabchoose/ScrollContainer/MarginContainer/Vbcontainer/hbcon/selblock4/Sprite2D" unique_id=496035215]
+[node name="Sprite2D" type="Sprite2D" parent="CanvasLayer/Panel/VSeparator/Container/choosecreate/Blocks/ScrollContainer/MarginContainer/Vbcontainer/hbcon/selblock4/Sprite2D" unique_id=496035215]
 material = SubResource("ShaderMaterial_8u30k")
 scale = Vector2(0.75, 0.75)
 texture = ExtResource("14_ijnv6")
@@ -943,7 +972,7 @@ offset = Vector2(16, 16)
 region_enabled = true
 region_rect = Rect2(96, 96, 96, 96)
 
-[node name="selblock5" type="Control" parent="CanvasLayer/Panel/VSeparator/Container/choosecreate/tabchoose/ScrollContainer/MarginContainer/Vbcontainer/hbcon" unique_id=1678369360]
+[node name="selblock5" type="Control" parent="CanvasLayer/Panel/VSeparator/Container/choosecreate/Blocks/ScrollContainer/MarginContainer/Vbcontainer/hbcon" unique_id=1678369360]
 custom_minimum_size = Vector2(96, 96)
 layout_mode = 2
 script = ExtResource("13_gpaty")
@@ -958,13 +987,13 @@ properties = {
 "zone": Rect2(-64, -64, 128, 128)
 }
 
-[node name="Sprite2D" type="Sprite2D" parent="CanvasLayer/Panel/VSeparator/Container/choosecreate/tabchoose/ScrollContainer/MarginContainer/Vbcontainer/hbcon/selblock5" unique_id=660465280]
+[node name="Sprite2D" type="Sprite2D" parent="CanvasLayer/Panel/VSeparator/Container/choosecreate/Blocks/ScrollContainer/MarginContainer/Vbcontainer/hbcon/selblock5" unique_id=660465280]
 texture = ExtResource("10_00iiy")
 centered = false
 region_enabled = true
 region_rect = Rect2(0, 0, 96, 96)
 
-[node name="Sprite2D" type="Sprite2D" parent="CanvasLayer/Panel/VSeparator/Container/choosecreate/tabchoose/ScrollContainer/MarginContainer/Vbcontainer/hbcon/selblock5/Sprite2D" unique_id=1001765672]
+[node name="Sprite2D" type="Sprite2D" parent="CanvasLayer/Panel/VSeparator/Container/choosecreate/Blocks/ScrollContainer/MarginContainer/Vbcontainer/hbcon/selblock5/Sprite2D" unique_id=1001765672]
 material = SubResource("ShaderMaterial_8u30k")
 scale = Vector2(0.75, 0.75)
 texture = ExtResource("14_ijnv6")
@@ -973,7 +1002,7 @@ offset = Vector2(16, 16)
 region_enabled = true
 region_rect = Rect2(192, 0, 96, 96)
 
-[node name="selblock6" type="Control" parent="CanvasLayer/Panel/VSeparator/Container/choosecreate/tabchoose/ScrollContainer/MarginContainer/Vbcontainer/hbcon" unique_id=1419064022]
+[node name="selblock6" type="Control" parent="CanvasLayer/Panel/VSeparator/Container/choosecreate/Blocks/ScrollContainer/MarginContainer/Vbcontainer/hbcon" unique_id=1419064022]
 custom_minimum_size = Vector2(96, 96)
 layout_mode = 2
 script = ExtResource("13_gpaty")
@@ -988,13 +1017,13 @@ properties = {
 "zone": Rect2(-64, -64, 128, 128)
 }
 
-[node name="Sprite2D" type="Sprite2D" parent="CanvasLayer/Panel/VSeparator/Container/choosecreate/tabchoose/ScrollContainer/MarginContainer/Vbcontainer/hbcon/selblock6" unique_id=337741011]
+[node name="Sprite2D" type="Sprite2D" parent="CanvasLayer/Panel/VSeparator/Container/choosecreate/Blocks/ScrollContainer/MarginContainer/Vbcontainer/hbcon/selblock6" unique_id=337741011]
 texture = ExtResource("10_00iiy")
 centered = false
 region_enabled = true
 region_rect = Rect2(0, 0, 96, 96)
 
-[node name="Sprite2D" type="Sprite2D" parent="CanvasLayer/Panel/VSeparator/Container/choosecreate/tabchoose/ScrollContainer/MarginContainer/Vbcontainer/hbcon/selblock6/Sprite2D" unique_id=888043030]
+[node name="Sprite2D" type="Sprite2D" parent="CanvasLayer/Panel/VSeparator/Container/choosecreate/Blocks/ScrollContainer/MarginContainer/Vbcontainer/hbcon/selblock6/Sprite2D" unique_id=888043030]
 material = SubResource("ShaderMaterial_8u30k")
 scale = Vector2(0.75, 0.75)
 texture = ExtResource("14_ijnv6")
@@ -1003,7 +1032,7 @@ offset = Vector2(16, 16)
 region_enabled = true
 region_rect = Rect2(96, 192, 96, 96)
 
-[node name="selblock7" type="Control" parent="CanvasLayer/Panel/VSeparator/Container/choosecreate/tabchoose/ScrollContainer/MarginContainer/Vbcontainer/hbcon" unique_id=1658347440]
+[node name="selblock7" type="Control" parent="CanvasLayer/Panel/VSeparator/Container/choosecreate/Blocks/ScrollContainer/MarginContainer/Vbcontainer/hbcon" unique_id=1658347440]
 custom_minimum_size = Vector2(96, 96)
 layout_mode = 2
 script = ExtResource("13_gpaty")
@@ -1018,13 +1047,13 @@ properties = {
 "zone": Rect2(-64, -64, 128, 128)
 }
 
-[node name="Sprite2D" type="Sprite2D" parent="CanvasLayer/Panel/VSeparator/Container/choosecreate/tabchoose/ScrollContainer/MarginContainer/Vbcontainer/hbcon/selblock7" unique_id=1578670333]
+[node name="Sprite2D" type="Sprite2D" parent="CanvasLayer/Panel/VSeparator/Container/choosecreate/Blocks/ScrollContainer/MarginContainer/Vbcontainer/hbcon/selblock7" unique_id=1578670333]
 texture = ExtResource("10_00iiy")
 centered = false
 region_enabled = true
 region_rect = Rect2(0, 0, 96, 96)
 
-[node name="Sprite2D" type="Sprite2D" parent="CanvasLayer/Panel/VSeparator/Container/choosecreate/tabchoose/ScrollContainer/MarginContainer/Vbcontainer/hbcon/selblock7/Sprite2D" unique_id=1472018115]
+[node name="Sprite2D" type="Sprite2D" parent="CanvasLayer/Panel/VSeparator/Container/choosecreate/Blocks/ScrollContainer/MarginContainer/Vbcontainer/hbcon/selblock7/Sprite2D" unique_id=1472018115]
 material = SubResource("ShaderMaterial_8u30k")
 scale = Vector2(0.75, 0.75)
 texture = ExtResource("14_ijnv6")
@@ -1033,7 +1062,7 @@ offset = Vector2(16, 16)
 region_enabled = true
 region_rect = Rect2(288, 0, 96, 96)
 
-[node name="selblock8" type="Control" parent="CanvasLayer/Panel/VSeparator/Container/choosecreate/tabchoose/ScrollContainer/MarginContainer/Vbcontainer/hbcon" unique_id=653785664]
+[node name="selblock8" type="Control" parent="CanvasLayer/Panel/VSeparator/Container/choosecreate/Blocks/ScrollContainer/MarginContainer/Vbcontainer/hbcon" unique_id=653785664]
 custom_minimum_size = Vector2(96, 96)
 layout_mode = 2
 script = ExtResource("13_gpaty")
@@ -1049,13 +1078,13 @@ properties = {
 "zone": Rect2(-64, -64, 128, 128)
 }
 
-[node name="Sprite2D" type="Sprite2D" parent="CanvasLayer/Panel/VSeparator/Container/choosecreate/tabchoose/ScrollContainer/MarginContainer/Vbcontainer/hbcon/selblock8" unique_id=263160937]
+[node name="Sprite2D" type="Sprite2D" parent="CanvasLayer/Panel/VSeparator/Container/choosecreate/Blocks/ScrollContainer/MarginContainer/Vbcontainer/hbcon/selblock8" unique_id=263160937]
 texture = ExtResource("10_00iiy")
 centered = false
 region_enabled = true
 region_rect = Rect2(0, 0, 96, 96)
 
-[node name="Sprite2D" type="Sprite2D" parent="CanvasLayer/Panel/VSeparator/Container/choosecreate/tabchoose/ScrollContainer/MarginContainer/Vbcontainer/hbcon/selblock8/Sprite2D" unique_id=2007151152]
+[node name="Sprite2D" type="Sprite2D" parent="CanvasLayer/Panel/VSeparator/Container/choosecreate/Blocks/ScrollContainer/MarginContainer/Vbcontainer/hbcon/selblock8/Sprite2D" unique_id=2007151152]
 material = SubResource("ShaderMaterial_8u30k")
 scale = Vector2(0.75, 0.75)
 texture = ExtResource("14_ijnv6")
@@ -1064,7 +1093,7 @@ offset = Vector2(16, 16)
 region_enabled = true
 region_rect = Rect2(384, 96, 96, 96)
 
-[node name="selblock9" type="Control" parent="CanvasLayer/Panel/VSeparator/Container/choosecreate/tabchoose/ScrollContainer/MarginContainer/Vbcontainer/hbcon" unique_id=1876925190]
+[node name="selblock9" type="Control" parent="CanvasLayer/Panel/VSeparator/Container/choosecreate/Blocks/ScrollContainer/MarginContainer/Vbcontainer/hbcon" unique_id=1876925190]
 custom_minimum_size = Vector2(96, 96)
 layout_mode = 2
 script = ExtResource("13_gpaty")
@@ -1080,13 +1109,13 @@ properties = {
 "zone": Rect2(-64, -64, 128, 128)
 }
 
-[node name="Sprite2D" type="Sprite2D" parent="CanvasLayer/Panel/VSeparator/Container/choosecreate/tabchoose/ScrollContainer/MarginContainer/Vbcontainer/hbcon/selblock9" unique_id=1863865139]
+[node name="Sprite2D" type="Sprite2D" parent="CanvasLayer/Panel/VSeparator/Container/choosecreate/Blocks/ScrollContainer/MarginContainer/Vbcontainer/hbcon/selblock9" unique_id=1863865139]
 texture = ExtResource("10_00iiy")
 centered = false
 region_enabled = true
 region_rect = Rect2(0, 0, 96, 96)
 
-[node name="Sprite2D" type="Sprite2D" parent="CanvasLayer/Panel/VSeparator/Container/choosecreate/tabchoose/ScrollContainer/MarginContainer/Vbcontainer/hbcon/selblock9/Sprite2D" unique_id=510221693]
+[node name="Sprite2D" type="Sprite2D" parent="CanvasLayer/Panel/VSeparator/Container/choosecreate/Blocks/ScrollContainer/MarginContainer/Vbcontainer/hbcon/selblock9/Sprite2D" unique_id=510221693]
 material = SubResource("ShaderMaterial_k2de1")
 scale = Vector2(0.75, 0.75)
 texture = SubResource("CompressedTexture2D_gpaty")
@@ -1095,7 +1124,7 @@ offset = Vector2(16, 16)
 region_enabled = true
 region_rect = Rect2(288, 192, 96, 96)
 
-[node name="selblock10" type="Control" parent="CanvasLayer/Panel/VSeparator/Container/choosecreate/tabchoose/ScrollContainer/MarginContainer/Vbcontainer/hbcon" unique_id=1097778176]
+[node name="selblock10" type="Control" parent="CanvasLayer/Panel/VSeparator/Container/choosecreate/Blocks/ScrollContainer/MarginContainer/Vbcontainer/hbcon" unique_id=1097778176]
 custom_minimum_size = Vector2(96, 96)
 layout_mode = 2
 script = ExtResource("13_gpaty")
@@ -1111,13 +1140,13 @@ properties = {
 "zone": Rect2(-64, -64, 128, 128)
 }
 
-[node name="Sprite2D" type="Sprite2D" parent="CanvasLayer/Panel/VSeparator/Container/choosecreate/tabchoose/ScrollContainer/MarginContainer/Vbcontainer/hbcon/selblock10" unique_id=864139616]
+[node name="Sprite2D" type="Sprite2D" parent="CanvasLayer/Panel/VSeparator/Container/choosecreate/Blocks/ScrollContainer/MarginContainer/Vbcontainer/hbcon/selblock10" unique_id=864139616]
 texture = ExtResource("10_00iiy")
 centered = false
 region_enabled = true
 region_rect = Rect2(0, 0, 96, 96)
 
-[node name="Sprite2D" type="Sprite2D" parent="CanvasLayer/Panel/VSeparator/Container/choosecreate/tabchoose/ScrollContainer/MarginContainer/Vbcontainer/hbcon/selblock10/Sprite2D" unique_id=332125443]
+[node name="Sprite2D" type="Sprite2D" parent="CanvasLayer/Panel/VSeparator/Container/choosecreate/Blocks/ScrollContainer/MarginContainer/Vbcontainer/hbcon/selblock10/Sprite2D" unique_id=332125443]
 material = SubResource("ShaderMaterial_k2de1")
 scale = Vector2(0.75, 0.75)
 texture = SubResource("CompressedTexture2D_gpaty")
@@ -1126,11 +1155,11 @@ offset = Vector2(16, 16)
 region_enabled = true
 region_rect = Rect2(384, 192, 96, 96)
 
-[node name="hbcon2" type="HBoxContainer" parent="CanvasLayer/Panel/VSeparator/Container/choosecreate/tabchoose/ScrollContainer/MarginContainer/Vbcontainer" unique_id=1099256356]
+[node name="hbcon2" type="HBoxContainer" parent="CanvasLayer/Panel/VSeparator/Container/choosecreate/Blocks/ScrollContainer/MarginContainer/Vbcontainer" unique_id=1099256356]
 layout_mode = 2
 theme_override_constants/separation = 20
 
-[node name="selblock" type="Control" parent="CanvasLayer/Panel/VSeparator/Container/choosecreate/tabchoose/ScrollContainer/MarginContainer/Vbcontainer/hbcon2" unique_id=1235310395]
+[node name="selblock" type="Control" parent="CanvasLayer/Panel/VSeparator/Container/choosecreate/Blocks/ScrollContainer/MarginContainer/Vbcontainer/hbcon2" unique_id=1235310395]
 custom_minimum_size = Vector2(96, 96)
 layout_mode = 2
 script = ExtResource("13_gpaty")
@@ -1145,13 +1174,13 @@ properties = {
 "zone": Rect2(-64, -64, 128, 128)
 }
 
-[node name="Sprite2D" type="Sprite2D" parent="CanvasLayer/Panel/VSeparator/Container/choosecreate/tabchoose/ScrollContainer/MarginContainer/Vbcontainer/hbcon2/selblock" unique_id=1081738383]
+[node name="Sprite2D" type="Sprite2D" parent="CanvasLayer/Panel/VSeparator/Container/choosecreate/Blocks/ScrollContainer/MarginContainer/Vbcontainer/hbcon2/selblock" unique_id=1081738383]
 texture = ExtResource("10_00iiy")
 centered = false
 region_enabled = true
 region_rect = Rect2(0, 0, 96, 96)
 
-[node name="Sprite2D" type="Sprite2D" parent="CanvasLayer/Panel/VSeparator/Container/choosecreate/tabchoose/ScrollContainer/MarginContainer/Vbcontainer/hbcon2/selblock/Sprite2D" unique_id=1594932766]
+[node name="Sprite2D" type="Sprite2D" parent="CanvasLayer/Panel/VSeparator/Container/choosecreate/Blocks/ScrollContainer/MarginContainer/Vbcontainer/hbcon2/selblock/Sprite2D" unique_id=1594932766]
 material = SubResource("ShaderMaterial_k2de1")
 scale = Vector2(0.75, 0.75)
 texture = ExtResource("14_ijnv6")
@@ -1160,7 +1189,7 @@ offset = Vector2(16, 16)
 region_enabled = true
 region_rect = Rect2(0, 96, 96, 96)
 
-[node name="selblock2" type="Control" parent="CanvasLayer/Panel/VSeparator/Container/choosecreate/tabchoose/ScrollContainer/MarginContainer/Vbcontainer/hbcon2" unique_id=1048604198]
+[node name="selblock2" type="Control" parent="CanvasLayer/Panel/VSeparator/Container/choosecreate/Blocks/ScrollContainer/MarginContainer/Vbcontainer/hbcon2" unique_id=1048604198]
 custom_minimum_size = Vector2(96, 96)
 layout_mode = 2
 script = ExtResource("13_gpaty")
@@ -1175,13 +1204,13 @@ properties = {
 "zone": Rect2(-64, -64, 128, 128)
 }
 
-[node name="Sprite2D" type="Sprite2D" parent="CanvasLayer/Panel/VSeparator/Container/choosecreate/tabchoose/ScrollContainer/MarginContainer/Vbcontainer/hbcon2/selblock2" unique_id=886419204]
+[node name="Sprite2D" type="Sprite2D" parent="CanvasLayer/Panel/VSeparator/Container/choosecreate/Blocks/ScrollContainer/MarginContainer/Vbcontainer/hbcon2/selblock2" unique_id=886419204]
 texture = ExtResource("10_00iiy")
 centered = false
 region_enabled = true
 region_rect = Rect2(0, 0, 96, 96)
 
-[node name="Sprite2D" type="Sprite2D" parent="CanvasLayer/Panel/VSeparator/Container/choosecreate/tabchoose/ScrollContainer/MarginContainer/Vbcontainer/hbcon2/selblock2/Sprite2D" unique_id=1771804284]
+[node name="Sprite2D" type="Sprite2D" parent="CanvasLayer/Panel/VSeparator/Container/choosecreate/Blocks/ScrollContainer/MarginContainer/Vbcontainer/hbcon2/selblock2/Sprite2D" unique_id=1771804284]
 material = SubResource("ShaderMaterial_k2de1")
 scale = Vector2(0.75, 0.75)
 texture = ExtResource("14_ijnv6")
@@ -1190,7 +1219,7 @@ offset = Vector2(16, 16)
 region_enabled = true
 region_rect = Rect2(0, 288, 96, 96)
 
-[node name="selblock3" type="Control" parent="CanvasLayer/Panel/VSeparator/Container/choosecreate/tabchoose/ScrollContainer/MarginContainer/Vbcontainer/hbcon2" unique_id=1276876558]
+[node name="selblock3" type="Control" parent="CanvasLayer/Panel/VSeparator/Container/choosecreate/Blocks/ScrollContainer/MarginContainer/Vbcontainer/hbcon2" unique_id=1276876558]
 custom_minimum_size = Vector2(96, 96)
 layout_mode = 2
 script = ExtResource("13_gpaty")
@@ -1205,13 +1234,13 @@ properties = {
 "zone": Rect2(-64, -64, 128, 128)
 }
 
-[node name="Sprite2D" type="Sprite2D" parent="CanvasLayer/Panel/VSeparator/Container/choosecreate/tabchoose/ScrollContainer/MarginContainer/Vbcontainer/hbcon2/selblock3" unique_id=636924920]
+[node name="Sprite2D" type="Sprite2D" parent="CanvasLayer/Panel/VSeparator/Container/choosecreate/Blocks/ScrollContainer/MarginContainer/Vbcontainer/hbcon2/selblock3" unique_id=636924920]
 texture = ExtResource("10_00iiy")
 centered = false
 region_enabled = true
 region_rect = Rect2(0, 0, 96, 96)
 
-[node name="Sprite2D" type="Sprite2D" parent="CanvasLayer/Panel/VSeparator/Container/choosecreate/tabchoose/ScrollContainer/MarginContainer/Vbcontainer/hbcon2/selblock3/Sprite2D" unique_id=1319208023]
+[node name="Sprite2D" type="Sprite2D" parent="CanvasLayer/Panel/VSeparator/Container/choosecreate/Blocks/ScrollContainer/MarginContainer/Vbcontainer/hbcon2/selblock3/Sprite2D" unique_id=1319208023]
 material = SubResource("ShaderMaterial_k2de1")
 scale = Vector2(0.75, 0.75)
 texture = ExtResource("14_ijnv6")
@@ -1220,7 +1249,7 @@ offset = Vector2(16, 16)
 region_enabled = true
 region_rect = Rect2(192, 192, 96, 96)
 
-[node name="selblock4" type="Control" parent="CanvasLayer/Panel/VSeparator/Container/choosecreate/tabchoose/ScrollContainer/MarginContainer/Vbcontainer/hbcon2" unique_id=444924378]
+[node name="selblock4" type="Control" parent="CanvasLayer/Panel/VSeparator/Container/choosecreate/Blocks/ScrollContainer/MarginContainer/Vbcontainer/hbcon2" unique_id=444924378]
 custom_minimum_size = Vector2(96, 96)
 layout_mode = 2
 script = ExtResource("13_gpaty")
@@ -1235,13 +1264,13 @@ properties = {
 "zone": Rect2(-64, -64, 128, 128)
 }
 
-[node name="Sprite2D" type="Sprite2D" parent="CanvasLayer/Panel/VSeparator/Container/choosecreate/tabchoose/ScrollContainer/MarginContainer/Vbcontainer/hbcon2/selblock4" unique_id=1784341933]
+[node name="Sprite2D" type="Sprite2D" parent="CanvasLayer/Panel/VSeparator/Container/choosecreate/Blocks/ScrollContainer/MarginContainer/Vbcontainer/hbcon2/selblock4" unique_id=1784341933]
 texture = ExtResource("10_00iiy")
 centered = false
 region_enabled = true
 region_rect = Rect2(0, 0, 96, 96)
 
-[node name="Sprite2D" type="Sprite2D" parent="CanvasLayer/Panel/VSeparator/Container/choosecreate/tabchoose/ScrollContainer/MarginContainer/Vbcontainer/hbcon2/selblock4/Sprite2D" unique_id=345572436]
+[node name="Sprite2D" type="Sprite2D" parent="CanvasLayer/Panel/VSeparator/Container/choosecreate/Blocks/ScrollContainer/MarginContainer/Vbcontainer/hbcon2/selblock4/Sprite2D" unique_id=345572436]
 material = SubResource("ShaderMaterial_k2de1")
 scale = Vector2(0.75, 0.75)
 texture = SubResource("CompressedTexture2D_gpaty")
@@ -1250,7 +1279,7 @@ offset = Vector2(16, 16)
 region_enabled = true
 region_rect = Rect2(96, 0, 96, 96)
 
-[node name="selblock5" type="Control" parent="CanvasLayer/Panel/VSeparator/Container/choosecreate/tabchoose/ScrollContainer/MarginContainer/Vbcontainer/hbcon2" unique_id=808173741]
+[node name="selblock5" type="Control" parent="CanvasLayer/Panel/VSeparator/Container/choosecreate/Blocks/ScrollContainer/MarginContainer/Vbcontainer/hbcon2" unique_id=808173741]
 custom_minimum_size = Vector2(96, 96)
 layout_mode = 2
 script = ExtResource("13_gpaty")
@@ -1265,13 +1294,13 @@ properties = {
 "zone": Rect2(-64, -64, 128, 128)
 }
 
-[node name="Sprite2D" type="Sprite2D" parent="CanvasLayer/Panel/VSeparator/Container/choosecreate/tabchoose/ScrollContainer/MarginContainer/Vbcontainer/hbcon2/selblock5" unique_id=2064202840]
+[node name="Sprite2D" type="Sprite2D" parent="CanvasLayer/Panel/VSeparator/Container/choosecreate/Blocks/ScrollContainer/MarginContainer/Vbcontainer/hbcon2/selblock5" unique_id=2064202840]
 texture = ExtResource("10_00iiy")
 centered = false
 region_enabled = true
 region_rect = Rect2(0, 0, 96, 96)
 
-[node name="Sprite2D" type="Sprite2D" parent="CanvasLayer/Panel/VSeparator/Container/choosecreate/tabchoose/ScrollContainer/MarginContainer/Vbcontainer/hbcon2/selblock5/Sprite2D" unique_id=894609361]
+[node name="Sprite2D" type="Sprite2D" parent="CanvasLayer/Panel/VSeparator/Container/choosecreate/Blocks/ScrollContainer/MarginContainer/Vbcontainer/hbcon2/selblock5/Sprite2D" unique_id=894609361]
 material = SubResource("ShaderMaterial_k2de1")
 scale = Vector2(0.75, 0.75)
 texture = SubResource("CompressedTexture2D_gpaty")
@@ -1280,7 +1309,7 @@ offset = Vector2(16, 16)
 region_enabled = true
 region_rect = Rect2(192, 96, 96, 96)
 
-[node name="selblock6" type="Control" parent="CanvasLayer/Panel/VSeparator/Container/choosecreate/tabchoose/ScrollContainer/MarginContainer/Vbcontainer/hbcon2" unique_id=1223727344]
+[node name="selblock6" type="Control" parent="CanvasLayer/Panel/VSeparator/Container/choosecreate/Blocks/ScrollContainer/MarginContainer/Vbcontainer/hbcon2" unique_id=1223727344]
 custom_minimum_size = Vector2(96, 96)
 layout_mode = 2
 script = ExtResource("13_gpaty")
@@ -1295,13 +1324,13 @@ properties = {
 "zone": Rect2(-64, -64, 128, 128)
 }
 
-[node name="Sprite2D" type="Sprite2D" parent="CanvasLayer/Panel/VSeparator/Container/choosecreate/tabchoose/ScrollContainer/MarginContainer/Vbcontainer/hbcon2/selblock6" unique_id=1357805604]
+[node name="Sprite2D" type="Sprite2D" parent="CanvasLayer/Panel/VSeparator/Container/choosecreate/Blocks/ScrollContainer/MarginContainer/Vbcontainer/hbcon2/selblock6" unique_id=1357805604]
 texture = ExtResource("10_00iiy")
 centered = false
 region_enabled = true
 region_rect = Rect2(0, 0, 96, 96)
 
-[node name="Sprite2D" type="Sprite2D" parent="CanvasLayer/Panel/VSeparator/Container/choosecreate/tabchoose/ScrollContainer/MarginContainer/Vbcontainer/hbcon2/selblock6/Sprite2D" unique_id=842158677]
+[node name="Sprite2D" type="Sprite2D" parent="CanvasLayer/Panel/VSeparator/Container/choosecreate/Blocks/ScrollContainer/MarginContainer/Vbcontainer/hbcon2/selblock6/Sprite2D" unique_id=842158677]
 material = SubResource("ShaderMaterial_k2de1")
 scale = Vector2(0.75, 0.75)
 texture = SubResource("CompressedTexture2D_gpaty")
@@ -1310,7 +1339,7 @@ offset = Vector2(16, 16)
 region_enabled = true
 region_rect = Rect2(288, 96, 96, 96)
 
-[node name="selblock7" type="Control" parent="CanvasLayer/Panel/VSeparator/Container/choosecreate/tabchoose/ScrollContainer/MarginContainer/Vbcontainer/hbcon2" unique_id=187591979]
+[node name="selblock7" type="Control" parent="CanvasLayer/Panel/VSeparator/Container/choosecreate/Blocks/ScrollContainer/MarginContainer/Vbcontainer/hbcon2" unique_id=187591979]
 custom_minimum_size = Vector2(96, 96)
 layout_mode = 2
 script = ExtResource("13_gpaty")
@@ -1325,13 +1354,13 @@ properties = {
 "zone": Rect2(-64, -64, 128, 128)
 }
 
-[node name="Sprite2D" type="Sprite2D" parent="CanvasLayer/Panel/VSeparator/Container/choosecreate/tabchoose/ScrollContainer/MarginContainer/Vbcontainer/hbcon2/selblock7" unique_id=1077155460]
+[node name="Sprite2D" type="Sprite2D" parent="CanvasLayer/Panel/VSeparator/Container/choosecreate/Blocks/ScrollContainer/MarginContainer/Vbcontainer/hbcon2/selblock7" unique_id=1077155460]
 texture = ExtResource("10_00iiy")
 centered = false
 region_enabled = true
 region_rect = Rect2(0, 0, 96, 96)
 
-[node name="Sprite2D" type="Sprite2D" parent="CanvasLayer/Panel/VSeparator/Container/choosecreate/tabchoose/ScrollContainer/MarginContainer/Vbcontainer/hbcon2/selblock7/Sprite2D" unique_id=754239370]
+[node name="Sprite2D" type="Sprite2D" parent="CanvasLayer/Panel/VSeparator/Container/choosecreate/Blocks/ScrollContainer/MarginContainer/Vbcontainer/hbcon2/selblock7/Sprite2D" unique_id=754239370]
 material = SubResource("ShaderMaterial_k2de1")
 scale = Vector2(0.75, 0.75)
 texture = SubResource("CompressedTexture2D_gpaty")
@@ -1340,7 +1369,7 @@ offset = Vector2(16, 16)
 region_enabled = true
 region_rect = Rect2(384, 0, 96, 96)
 
-[node name="selblock8" type="Control" parent="CanvasLayer/Panel/VSeparator/Container/choosecreate/tabchoose/ScrollContainer/MarginContainer/Vbcontainer/hbcon2" unique_id=1736986991]
+[node name="selblock8" type="Control" parent="CanvasLayer/Panel/VSeparator/Container/choosecreate/Blocks/ScrollContainer/MarginContainer/Vbcontainer/hbcon2" unique_id=1736986991]
 custom_minimum_size = Vector2(96, 96)
 layout_mode = 2
 script = ExtResource("13_gpaty")
@@ -1356,13 +1385,13 @@ properties = {
 "zone": Rect2(-64, -64, 128, 128)
 }
 
-[node name="Sprite2D" type="Sprite2D" parent="CanvasLayer/Panel/VSeparator/Container/choosecreate/tabchoose/ScrollContainer/MarginContainer/Vbcontainer/hbcon2/selblock8" unique_id=1927236709]
+[node name="Sprite2D" type="Sprite2D" parent="CanvasLayer/Panel/VSeparator/Container/choosecreate/Blocks/ScrollContainer/MarginContainer/Vbcontainer/hbcon2/selblock8" unique_id=1927236709]
 texture = ExtResource("10_00iiy")
 centered = false
 region_enabled = true
 region_rect = Rect2(0, 0, 96, 96)
 
-[node name="Sprite2D" type="Sprite2D" parent="CanvasLayer/Panel/VSeparator/Container/choosecreate/tabchoose/ScrollContainer/MarginContainer/Vbcontainer/hbcon2/selblock8/Sprite2D" unique_id=707611758]
+[node name="Sprite2D" type="Sprite2D" parent="CanvasLayer/Panel/VSeparator/Container/choosecreate/Blocks/ScrollContainer/MarginContainer/Vbcontainer/hbcon2/selblock8/Sprite2D" unique_id=707611758]
 material = SubResource("ShaderMaterial_k2de1")
 scale = Vector2(0.75, 0.75)
 texture = SubResource("CompressedTexture2D_gpaty")
@@ -1371,7 +1400,7 @@ offset = Vector2(16, 16)
 region_enabled = true
 region_rect = Rect2(480, 0, 96, 96)
 
-[node name="selblock9" type="Control" parent="CanvasLayer/Panel/VSeparator/Container/choosecreate/tabchoose/ScrollContainer/MarginContainer/Vbcontainer/hbcon2" unique_id=2036340860]
+[node name="selblock9" type="Control" parent="CanvasLayer/Panel/VSeparator/Container/choosecreate/Blocks/ScrollContainer/MarginContainer/Vbcontainer/hbcon2" unique_id=2036340860]
 custom_minimum_size = Vector2(96, 96)
 layout_mode = 2
 script = ExtResource("13_gpaty")
@@ -1387,13 +1416,13 @@ properties = {
 "zone": Rect2(-64, -64, 128, 128)
 }
 
-[node name="Sprite2D" type="Sprite2D" parent="CanvasLayer/Panel/VSeparator/Container/choosecreate/tabchoose/ScrollContainer/MarginContainer/Vbcontainer/hbcon2/selblock9" unique_id=294930]
+[node name="Sprite2D" type="Sprite2D" parent="CanvasLayer/Panel/VSeparator/Container/choosecreate/Blocks/ScrollContainer/MarginContainer/Vbcontainer/hbcon2/selblock9" unique_id=294930]
 texture = ExtResource("10_00iiy")
 centered = false
 region_enabled = true
 region_rect = Rect2(0, 0, 96, 96)
 
-[node name="Sprite2D" type="Sprite2D" parent="CanvasLayer/Panel/VSeparator/Container/choosecreate/tabchoose/ScrollContainer/MarginContainer/Vbcontainer/hbcon2/selblock9/Sprite2D" unique_id=611491150]
+[node name="Sprite2D" type="Sprite2D" parent="CanvasLayer/Panel/VSeparator/Container/choosecreate/Blocks/ScrollContainer/MarginContainer/Vbcontainer/hbcon2/selblock9/Sprite2D" unique_id=611491150]
 material = SubResource("ShaderMaterial_k2de1")
 scale = Vector2(0.75, 0.75)
 texture = SubResource("CompressedTexture2D_gpaty")
@@ -1402,7 +1431,7 @@ offset = Vector2(16, 16)
 region_enabled = true
 region_rect = Rect2(288, 288, 96, 96)
 
-[node name="selblock10" type="Control" parent="CanvasLayer/Panel/VSeparator/Container/choosecreate/tabchoose/ScrollContainer/MarginContainer/Vbcontainer/hbcon2" unique_id=866555297]
+[node name="selblock10" type="Control" parent="CanvasLayer/Panel/VSeparator/Container/choosecreate/Blocks/ScrollContainer/MarginContainer/Vbcontainer/hbcon2" unique_id=866555297]
 custom_minimum_size = Vector2(96, 96)
 layout_mode = 2
 script = ExtResource("13_gpaty")
@@ -1418,13 +1447,13 @@ properties = {
 "zone": Rect2(-64, -64, 128, 128)
 }
 
-[node name="Sprite2D" type="Sprite2D" parent="CanvasLayer/Panel/VSeparator/Container/choosecreate/tabchoose/ScrollContainer/MarginContainer/Vbcontainer/hbcon2/selblock10" unique_id=482496882]
+[node name="Sprite2D" type="Sprite2D" parent="CanvasLayer/Panel/VSeparator/Container/choosecreate/Blocks/ScrollContainer/MarginContainer/Vbcontainer/hbcon2/selblock10" unique_id=482496882]
 texture = ExtResource("10_00iiy")
 centered = false
 region_enabled = true
 region_rect = Rect2(0, 0, 96, 96)
 
-[node name="Sprite2D" type="Sprite2D" parent="CanvasLayer/Panel/VSeparator/Container/choosecreate/tabchoose/ScrollContainer/MarginContainer/Vbcontainer/hbcon2/selblock10/Sprite2D" unique_id=34045442]
+[node name="Sprite2D" type="Sprite2D" parent="CanvasLayer/Panel/VSeparator/Container/choosecreate/Blocks/ScrollContainer/MarginContainer/Vbcontainer/hbcon2/selblock10/Sprite2D" unique_id=34045442]
 material = SubResource("ShaderMaterial_k2de1")
 scale = Vector2(0.75, 0.75)
 texture = SubResource("CompressedTexture2D_gpaty")
@@ -1432,6 +1461,72 @@ centered = false
 offset = Vector2(16, 16)
 region_enabled = true
 region_rect = Rect2(384, 288, 96, 96)
+
+[node name="Hazards" type="Control" parent="CanvasLayer/Panel/VSeparator/Container/choosecreate" unique_id=1111852220]
+layout_mode = 2
+metadata/_tab_index = 1
+metadata/_tab_name = ""
+
+[node name="ScrollContainer" type="ScrollContainer" parent="CanvasLayer/Panel/VSeparator/Container/choosecreate/Hazards" unique_id=343156960]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/Panel/VSeparator/Container/choosecreate/Hazards/ScrollContainer" unique_id=1147127481]
+custom_minimum_size = Vector2(960, 270)
+layout_mode = 2
+theme_override_constants/margin_left = 84
+theme_override_constants/margin_top = 26
+theme_override_constants/margin_right = 84
+
+[node name="Vbcontainer" type="VBoxContainer" parent="CanvasLayer/Panel/VSeparator/Container/choosecreate/Hazards/ScrollContainer/MarginContainer" unique_id=1598301496]
+layout_mode = 2
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="hbcon" type="HBoxContainer" parent="CanvasLayer/Panel/VSeparator/Container/choosecreate/Hazards/ScrollContainer/MarginContainer/Vbcontainer" unique_id=1621874020]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="selspike" type="Control" parent="CanvasLayer/Panel/VSeparator/Container/choosecreate/Hazards/ScrollContainer/MarginContainer/Vbcontainer/hbcon" unique_id=1249451870]
+custom_minimum_size = Vector2(96, 96)
+layout_mode = 2
+script = ExtResource("13_gpaty")
+type = 2
+properties = {
+"box": 1,
+"centered": true,
+"default_col_group_1": SubResource("Resource_ijnv6"),
+"default_col_group_2": SubResource("Resource_uc8cx"),
+"region": Rect2(288, 384, 96, 96),
+"selection_shape": 0,
+"shape_pos": Vector2(40, 30),
+"text_id": 0,
+"zone": Rect2(-64, -64, 128, 128)
+}
+
+[node name="Sprite2D" type="Sprite2D" parent="CanvasLayer/Panel/VSeparator/Container/choosecreate/Hazards/ScrollContainer/MarginContainer/Vbcontainer/hbcon/selspike" unique_id=362235861]
+texture = ExtResource("10_00iiy")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 96, 96)
+
+[node name="Sprite2D" type="Sprite2D" parent="CanvasLayer/Panel/VSeparator/Container/choosecreate/Hazards/ScrollContainer/MarginContainer/Vbcontainer/hbcon/selspike/Sprite2D" unique_id=513072035]
+material = SubResource("ShaderMaterial_8u30k")
+scale = Vector2(0.75, 0.75)
+texture = ExtResource("14_ijnv6")
+centered = false
+offset = Vector2(16, 16)
+region_enabled = true
+region_rect = Rect2(288, 384, 96, 96)
+
+[node name="hbcon2" type="HBoxContainer" parent="CanvasLayer/Panel/VSeparator/Container/choosecreate/Hazards/ScrollContainer/MarginContainer/Vbcontainer" unique_id=407166097]
+custom_minimum_size = Vector2(0, 96)
+layout_mode = 2
+theme_override_constants/separation = 20
 
 [node name="Control" type="Control" parent="CanvasLayer/Panel/VSeparator/Container" unique_id=252362484]
 anchors_preset = 0
