@@ -10,6 +10,13 @@ var shape_pos : Vector2 = Vector2.ZERO
 @export var centered :bool
 @export var is_polygon:bool=false
 #endregion object initialisation
+#detect thing by mr spike
+func area_detect_body(body:Node2D)-> void:
+	print("thing detected by mr spike")
+	if body is CharacterBody2D:
+		if body.collision_layer ==2:
+			print("omfg its the player its the player")
+			body.kill()
 func game_object_ready() -> void:
 	texture=get_texture(text_id)
 	default_col_group_1=ColorGroup.new(Color.BLACK)
@@ -35,8 +42,9 @@ func game_object_ready() -> void:
 		shape.shape=get_shape(box)
 	else:
 		shape.polygon=box
-	death_box.collision_mask = 0
-	death_box.collision_layer = 2
+	death_box.collision_mask = 2
+	death_box.collision_layer = 0
+	death_box.body_entered.connect(area_detect_body)
 	death_box.add_child(sprite)
 	death_box.add_child(shape)
 	add_child(death_box)

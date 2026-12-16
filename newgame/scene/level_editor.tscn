@@ -804,6 +804,7 @@ region_rect = Rect2(672, 192, 96, 96)
 
 [node name="choosecreate" type="TabContainer" parent="CanvasLayer/Panel/VSeparator/Container" unique_id=1571997273]
 process_mode = 4
+visible = false
 layout_mode = 1
 anchors_preset = -1
 anchor_right = 1.0
@@ -818,12 +819,11 @@ theme_override_styles/tab_unselected = SubResource("StyleBoxTexture_1gqyj")
 theme_override_styles/tab_hovered = SubResource("StyleBoxTexture_2l8ok")
 theme_override_styles/tab_selected = SubResource("StyleBoxTexture_1h1hq")
 accessibility_region = true
-current_tab = 1
+current_tab = 0
 tab_0/icon = SubResource("AtlasTexture_iqeyh")
 tab_1/icon = SubResource("AtlasTexture_boun5")
 
 [node name="Blocks" type="Control" parent="CanvasLayer/Panel/VSeparator/Container/choosecreate" unique_id=1751388777]
-visible = false
 layout_mode = 2
 metadata/_tab_index = 0
 metadata/_tab_name = ""
@@ -1463,6 +1463,7 @@ region_enabled = true
 region_rect = Rect2(384, 288, 96, 96)
 
 [node name="Hazards" type="Control" parent="CanvasLayer/Panel/VSeparator/Container/choosecreate" unique_id=1111852220]
+visible = false
 layout_mode = 2
 metadata/_tab_index = 1
 metadata/_tab_name = ""
@@ -1497,13 +1498,13 @@ layout_mode = 2
 script = ExtResource("13_gpaty")
 type = 2
 properties = {
-"box": 1,
+"box": PackedVector2Array(0, -24, 32, 48, -32, 48),
 "centered": true,
 "default_col_group_1": SubResource("Resource_ijnv6"),
 "default_col_group_2": SubResource("Resource_uc8cx"),
+"is_polygon": true,
 "region": Rect2(288, 384, 96, 96),
 "selection_shape": 0,
-"shape_pos": Vector2(40, 30),
 "text_id": 0,
 "zone": Rect2(-64, -64, 128, 128)
 }

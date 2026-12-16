@@ -1,8 +1,6 @@
 [gd_scene format=3 uid="uid://hlj7x3thh7d1"]
 
 [ext_resource type="Script" uid="uid://c2opxe85adwcl" path="res://script/level.gd" id="1_m3clv"]
-[ext_resource type="Resource" path="res://level_test.res" id="2_t7iv1"]
 
 [node name="Level" type="Node2D" unique_id=1410247918 groups=["level"]]
 script = ExtResource("1_m3clv")
-level_data = ExtResource("2_t7iv1")

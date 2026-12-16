@@ -1,5 +1,5 @@
 extends CharacterBody2D
-
+signal player_dead()
 const JUMP_VELOCITY :float= 1000.0
 const ROTATION_SPEED:float=PI*1.5
 const LEAVE_ROTATION_SPEED:float=PI
@@ -27,7 +27,6 @@ func _physics_process(delta: float) -> void:
 			velocity=velocity.slide(floor_normal).normalized()*move_toward(velocity.length(),0,abs(sin(floor_angle))*300*delta)
 			if velocity.length()<10:
 				velocity=Vector2.ZERO
-			print(velocity)
 			if rotation!=floor_angle:
 				rotation=move_toward(rotation,rotation+angle_difference(rotation,floor_angle),ROTATION_SPEED*delta)
 		was_on_floor=true
@@ -45,3 +44,7 @@ func land_on_ground(_body: Node2D) -> void:
 
 func leave_ground(_body: Node2D) -> void:
 	pass
+
+func kill()-> void:
+	player_dead.emit()
+	self.queue_free()

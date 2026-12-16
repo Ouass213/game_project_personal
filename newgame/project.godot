@@ -18,6 +18,7 @@ config/name="newgame"
 config/version="0.1"
 run/main_scene="res://scene/node_2d.tscn"
 config/features=PackedStringArray("4.7", "Mobile")
+run/max_fps=60
 config/icon="res://texture/icon.svg"
 
 [autoload]
@@ -27,7 +28,6 @@ ErrorLogger="*uid://ds460a85fij60"
 
 [debug]
 
-settings/stdout/print_fps=true
 gdscript/warnings/untyped_declaration=1
 gdscript/warnings/inferred_declaration=1
 gdscript/warnings/int_as_enum_without_cast=0

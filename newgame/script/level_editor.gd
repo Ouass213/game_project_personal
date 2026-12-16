@@ -75,8 +75,6 @@ func get_camera_rect() -> Rect2:
 #endregion
 #create the grid 
 func _draw() -> void:
-	var p : Vector2 = get_global_mouse_position()
-	draw_circle(p,6.0 , Color.RED)
 	var local_clr : Color = black
 	var local_width : float = grid_line_width
 	var local_grid_size: int = grid_size
@@ -101,7 +99,6 @@ func select_object(path:String,properties:Dictionary)-> void:
 	selected_class=path
 
 func _ready() -> void:
-	pass
 	while true : 
 		await tree.create_timer(0.5).timeout
 		queue_redraw()
