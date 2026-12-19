@@ -2,7 +2,8 @@ extends Node2D
 signal loaded
 @onready var mode:bool =get_parent().name == "Level_Editor"
 var colors_group:Dictionary
-
+var camera : LevelCamera
+var camera_exist : bool = false
 func load_level_data(path:String)->Dictionary:
 	var file:FileAccess=FileAccess.open(path,FileAccess.READ)
 	if not FileAccess.file_exists(path):
@@ -37,6 +38,10 @@ func _ready() -> void:
 			if obj_node.col_2_int!=-3:
 				obj_node.current_col_group_2=colors_group.get(obj_node.col_2_int,ColorGroup.new())
 			current_layer.add_child(obj_node)
+	if mode ==false :
+		camera = LevelCamera.new()
+		add_child(camera)
+		camera_exist = true
 	loaded.emit()
 func get_custom_class(clas_name:String)->Script:
 	for clas:Dictionary in ProjectSettings.get_global_class_list():

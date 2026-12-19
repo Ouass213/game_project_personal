@@ -1,5 +1,6 @@
 extends CharacterBody2D
 signal player_dead()
+signal transform_changed(pos : Vector2)
 const JUMP_VELOCITY :float= 1000.0
 const ROTATION_SPEED:float=PI*1.5
 const LEAVE_ROTATION_SPEED:float=PI
@@ -7,6 +8,10 @@ var was_on_floor :bool=false
 var current_slide_speed:float
 var floor_angle:float
 var floor_normal:Vector2
+
+func _ready() -> void:
+	velocity = Vector2.ZERO
+
 func _physics_process(delta: float) -> void:
 	velocity=get_real_velocity()
 	if is_on_floor():
@@ -38,6 +43,12 @@ func _physics_process(delta: float) -> void:
 		velocity.x=move_toward(velocity.x,0,300*delta)
 		was_on_floor=false
 	move_and_slide()
+
+func _notification(what : int) -> void:
+	if what == NOTIFICATION_TRANSFORM_CHANGED:
+		transform_changed.emit(self.global_position)
+
+
 
 func land_on_ground(_body: Node2D) -> void:
 	pass

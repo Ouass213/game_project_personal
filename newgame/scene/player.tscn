@@ -14,8 +14,8 @@ size = Vector2(96, 1)
 
 [node name="CharacterBody2D" type="CharacterBody2D" unique_id=1612396657]
 collision_layer = 2
-floor_max_angle = 0.87266463
-floor_snap_length = 5.0
+floor_stop_on_slope = false
+floor_snap_length = 16.0
 script = ExtResource("1_hjaqi")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1679719646]
@@ -37,8 +37,6 @@ position = Vector2(0, 48)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1575286205]
 shape = SubResource("RectangleShape2D_fvtld")
-
-[node name="Camera2D" type="Camera2D" parent="." unique_id=1996704817]
 
 [connection signal="body_entered" from="Area2D" to="." method="land_on_ground"]
 [connection signal="body_exited" from="Area2D" to="." method="leave_ground"]

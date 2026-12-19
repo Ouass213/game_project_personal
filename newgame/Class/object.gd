@@ -2,6 +2,7 @@
 extends VisibleOnScreenNotifier2D
 #the script is in res://Class/object.gd
 class_name Game_Object
+signal transform_changed(pos : Vector2)
 enum Shapes{
 	ONEBYONEBLOCK,
 	ONEBYONESPIKE
@@ -163,3 +164,7 @@ func get_shape(id:Shapes)->Shape2D:
 			return shp
 		_:
 			return null
+
+func _notification(what : int) -> void:
+	if what == NOTIFICATION_TRANSFORM_CHANGED:
+		transform_changed.emit(self.global_position)
